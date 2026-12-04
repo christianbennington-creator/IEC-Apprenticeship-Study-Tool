@@ -1,0 +1,3142 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IEC Year 1: Semester 1 Ultimate Apprenticeship Study Suite</title>
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-sub: #f8fafc;
+      --bg-input: #ffffff;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --sky: #0284c7;
+      --sky-bg: rgba(2, 132, 199, 0.12);
+      --emerald: #059669;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --red: #dc2626;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    html.dark {
+      --bg-app: #0b1120;
+      --bg-card: #151f32;
+      --bg-sub: #0f172a;
+      --bg-input: #0b1120;
+      --border: #334155;
+      --border-soft: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+      --amber: #f59e0b;
+      --amber-dark: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.14);
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.16);
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-soft);
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    }
+    .brand-title { font-size: 0.95rem; font-weight: 800; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.7rem; color: var(--text-dim); }
+
+    .nav-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      background: var(--bg-sub);
+      padding: 0.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.42rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--text-main); }
+    .tab-btn.active {
+      background: var(--amber);
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-sub);
+      color: var(--text-main);
+      transition: all 0.15s;
+    }
+    .pill-btn:hover { border-color: var(--amber); }
+    .pill-sync-ok { border-color: rgba(16,185,129,0.5); background: var(--emerald-bg); color: var(--emerald); }
+    .pill-sync-warn { border-color: rgba(245,158,11,0.5); background: var(--amber-bg); color: var(--amber-dark); }
+    .pill-profile { border-color: rgba(245,158,11,0.45); background: var(--amber-bg); color: var(--amber-dark); }
+    .pill-sky { border-color: rgba(56,189,248,0.45); background: var(--sky-bg); color: var(--sky); }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-green { background: #10b981; }
+    .dot-amber { background: #f59e0b; }
+    .dot-slate { background: #64748b; }
+
+    /* Layout Container */
+    main {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .space-y > * + * { margin-top: 1.25rem; }
+    .space-y-sm > * + * { margin-top: 0.75rem; }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f172a 100%);
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 1.5rem;
+      color: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    .hero h2 { font-size: 1.55rem; font-weight: 900; line-height: 1.2; }
+    .hero p { font-size: 0.85rem; color: #cbd5e1; margin-top: 0.45rem; max-width: 650px; }
+
+    .stat-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(84px, 1fr));
+      gap: 0.6rem;
+    }
+    .stat-box {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 0.7rem 0.6rem;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.35rem; font-weight: 900; }
+    .stat-lbl { font-size: 0.65rem; text-transform: uppercase; color: #94a3b8; font-weight: 700; letter-spacing: 0.04em; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1rem;
+      border-radius: 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #0f172a;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+    }
+    .btn-amber:hover { filter: brightness(1.06); }
+    .btn-emerald { background: #10b981; color: #052e16; }
+    .btn-emerald:hover { filter: brightness(1.06); }
+    .btn-danger { background: var(--red-bg); color: var(--red); border-color: rgba(239,68,68,0.4); }
+    .btn-ghost {
+      background: var(--bg-sub);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--amber); }
+    .btn-sm { padding: 0.38rem 0.65rem; font-size: 0.72rem; border-radius: 8px; }
+    .w-full { width: 100%; }
+
+    /* Grids */
+    .grid-presets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+    }
+    .preset-card {
+      text-align: left;
+      padding: 0.9rem;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-sub);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-card:hover { border-color: var(--amber); transform: translateY(-1px); }
+    .preset-card.highlight { border-color: rgba(245,158,11,0.55); background: var(--amber-bg); }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 920px) { .config-grid { grid-template-columns: 1fr; } }
+
+    .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 0.55rem;
+    }
+    .mod-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-sub);
+      color: var(--text-dim);
+      font-size: 0.75rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    .mod-pill.active {
+      border-color: var(--amber);
+      background: var(--amber-bg);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+    .badge-cnt {
+      font-size: 0.68rem;
+      padding: 0.12rem 0.42rem;
+      border-radius: 6px;
+      background: var(--border-soft);
+      color: var(--text-muted);
+    }
+    .mod-pill.active .badge-cnt { background: var(--amber); color: #0f172a; font-weight: 800; }
+
+    .count-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+    }
+    .count-btn {
+      padding: 0.5rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-sub);
+      color: var(--text-main);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .count-btn.active { background: var(--amber); color: #0f172a; border-color: var(--amber); font-weight: 900; }
+
+    .mode-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.75rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-sub);
+      cursor: pointer;
+    }
+    .mode-box.active { border-color: var(--amber); background: var(--amber-bg); }
+
+    /* Quiz Active */
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-sub);
+      color: var(--text-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: all 0.12s;
+    }
+    .option-btn:hover { border-color: var(--amber); }
+    .option-btn.selected { border-color: var(--amber); background: var(--amber-bg); font-weight: 600; }
+    .option-btn.correct { border-color: #10b981; background: var(--emerald-bg); font-weight: 700; }
+    .option-btn.wrong { border-color: #ef4444; background: var(--red-bg); }
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--border-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .opt-letter { background: var(--amber); color: #0f172a; }
+    .option-btn.correct .opt-letter { background: #10b981; color: #052e16; }
+    .option-btn.wrong .opt-letter { background: #ef4444; color: #ffffff; }
+
+    .feedback-box {
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid;
+      font-size: 0.84rem;
+    }
+    .feedback-ok { background: var(--emerald-bg); border-color: rgba(16,185,129,0.45); }
+    .feedback-err { background: var(--red-bg); border-color: rgba(239,68,68,0.45); }
+
+    .palette-grid { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pal-btn {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-sub);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pal-btn.current { background: var(--amber); color: #0f172a; border-color: var(--amber); font-weight: 900; }
+    .pal-btn.ans-ok { background: var(--emerald-bg); color: var(--emerald); border-color: #10b981; }
+    .pal-btn.ans-bad { background: var(--red-bg); color: var(--red); border-color: #ef4444; }
+    .pal-btn.ans-neutral { background: #334155; color: #f8fafc; }
+    .flag-dot {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+
+    /* Inputs */
+    input, select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.8rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--amber); }
+    label.lbl { display: block; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.3rem; }
+
+    /* Grids for Lab, Visuals, Dashboard */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; }
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Progress Bar */
+    .prog-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border-soft);
+      overflow: hidden;
+    }
+    .prog-fill { height: 100%; transition: width 0.25s ease; }
+
+    /* Tables */
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; text-align: left; }
+    th {
+      padding: 0.65rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    td { padding: 0.65rem 0.7rem; border-bottom: 1px solid var(--border-soft); }
+    tr.me-row { background: var(--amber-bg); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 1.35rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 60;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--amber);
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      transform: translateY(140%);
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Print Cheat Sheet */
+    @media print {
+      body * { visibility: hidden !important; }
+      #modal-cheat-sheet, #modal-cheat-sheet * { visibility: visible !important; }
+      #modal-cheat-sheet {
+        position: fixed !important;
+        inset: 0 !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      #cheat-sheet-box {
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0.2in !important;
+      }
+      .no-print { display: none !important; }
+      @page { size: letter portrait; margin: 0.3in; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="app.switchTab('quiz')">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <div class="brand-title">IEC Year 1: Semester 1 Study Suite</div>
+          <div class="brand-sub">Modules 101–116 • Live Firebase Cloud + Offline Engine</div>
+        </div>
+      </div>
+
+      <div class="nav-cluster">
+        <div class="tab-bar">
+          <button class="tab-btn active" id="nav-quiz" onclick="app.switchTab('quiz')">Quiz Studio</button>
+          <button class="tab-btn" id="nav-speed" onclick="app.switchTab('speed')">⚡ NEC Speed</button>
+          <button class="tab-btn" id="nav-visuals" onclick="app.switchTab('visuals')">🔌 SVG Visuals</button>
+          <button class="tab-btn" id="nav-lab" onclick="app.switchTab('lab')">🧮 Box & Field Lab</button>
+          <button class="tab-btn" id="nav-progress" onclick="app.switchTab('progress')">📊 My Progress</button>
+          <button class="tab-btn" id="nav-leaderboard" onclick="app.switchTab('leaderboard')">🏆 Leaderboard</button>
+        </div>
+
+        <button class="pill-btn pill-sync-ok" id="sync-status-btn" onclick="app.openCloudModal()" title="Cloud Sync Diagnostics & Invite Link">
+          <span class="dot dot-green" id="sync-dot"></span>
+          <span id="sync-label">Connecting...</span>
+        </button>
+
+        <button class="pill-btn pill-sky" onclick="app.openCheatSheet()" title="1-Page Printable Formula & NEC Cheat Sheet">
+          🖨️ Cheat Sheet
+        </button>
+
+        <button class="pill-btn pill-profile" onclick="app.openProfileModal()" title="Switch Profile, Set PIN, or Admin Controls">
+          <span class="dot dot-green"></span>
+          <span id="header-profile-name">Christian</span>
+          <span>▾</span>
+        </button>
+
+        <button class="pill-btn" onclick="app.toggleTheme()" title="Toggle Light/Dark Mode">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- TAB 1: QUIZ STUDIO                                                  -->
+    <!-- =================================================================== -->
+    <section id="view-quiz" class="space-y">
+      <!-- 1A: Setup Dashboard -->
+      <div id="quiz-setup-view" class="space-y">
+        <div class="hero">
+          <div>
+            <span class="hero-tag">Modules 101–116 • Offline-First + Real-Time Sync</span>
+            <h2>Semester 1 Apprenticeship Quiz Studio</h2>
+            <p>
+              Practice with 65+ curriculum-grounded IEC questions, step-by-step math derivations, and exact NEC® citations. Progress saves locally for <strong style="color:#fbbf24" id="hero-user-name">Christian</strong> and syncs automatically to Room <strong class="mono" style="color:#38bdf8" id="hero-room-name">IEC-2026-SEM1</strong>.
+            </p>
+            <div style="margin-top:0.9rem; display:flex; flex-wrap:wrap; gap:0.55rem;">
+              <button class="btn btn-amber" onclick="app.startWeakSpotDrill()">🎯 Smart Weak-Spot Auto-Drill (10 Qs)</button>
+              <button class="btn btn-ghost" style="background:rgba(15,23,42,0.8); color:#38bdf8; border-color:rgba(56,189,248,0.4);" onclick="app.openCloudModal()">
+                ☁️ Sync Settings & Share Link
+              </button>
+            </div>
+          </div>
+
+          <div class="stat-trio">
+            <div class="stat-box">
+              <div class="stat-val" style="color:#fbbf24" id="stat-bank-total">65</div>
+              <div class="stat-lbl">Questions</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" style="color:#38bdf8" id="stat-user-avg">--%</div>
+              <div class="stat-lbl">Your Avg</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" style="color:#10b981" id="stat-nec-best">0</div>
+              <div class="stat-lbl">NEC Best</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 One-Click Study Presets -->
+        <div class="card space-y-sm">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <h3 style="font-size:0.82rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:800;">One-Click Semester 1 Study Presets</h3>
+            <span style="font-size:0.75rem; color:var(--text-dim);">Auto-selects modules, question count & feedback timing</span>
+          </div>
+
+          <div class="grid-presets">
+            <button class="preset-card highlight" onclick="app.applyPreset('final')">
+              <div style="display:flex; justify-content:space-between; font-size:0.68rem; font-weight:800; color:var(--amber-dark);">
+                <span>FINAL EXAM SIM</span><span class="mono">30 Qs</span>
+              </div>
+              <div style="font-weight:800; font-size:0.88rem; margin-top:0.25rem;">Full Semester 1 Final Exam</div>
+              <div style="font-size:0.72rem; color:var(--text-dim); margin-top:0.2rem;">Mods 101–116 • Post-Test Review</div>
+            </button>
+
+            <button class="preset-card" onclick="app.applyPreset('secondHalf')">
+              <div style="display:flex; justify-content:space-between; font-size:0.68rem; font-weight:800; color:var(--sky);">
+                <span>POST-MIDTERM</span><span class="mono">25 Qs</span>
+              </div>
+              <div style="font-weight:800; font-size:0.88rem; margin-top:0.25rem;">Second Half Focus</div>
+              <div style="font-size:0.72rem; color:var(--text-dim); margin-top:0.2rem;">Mods 110–116 • Immediate Feedback</div>
+            </button>
+
+            <button class="preset-card" onclick="app.applyPreset('firstHalf')">
+              <div style="display:flex; justify-content:space-between; font-size:0.68rem; font-weight:800; color:var(--amber-dark);">
+                <span>MIDTERM SCOPE</span><span class="mono">25 Qs</span>
+              </div>
+              <div style="font-weight:800; font-size:0.88rem; margin-top:0.25rem;">First Half / Midterm</div>
+              <div style="font-size:0.72rem; color:var(--text-dim); margin-top:0.2rem;">Mods 101–108 • Immediate Feedback</div>
+            </button>
+
+            <button class="preset-card" onclick="app.applyPreset('theoryMath')">
+              <div style="display:flex; justify-content:space-between; font-size:0.68rem; font-weight:800; color:var(--sky);">
+                <span>CALCULATIONS</span><span class="mono">15 Qs</span>
+              </div>
+              <div style="font-weight:800; font-size:0.88rem; margin-top:0.25rem;">Electrical Theory & NEC Math</div>
+              <div style="font-size:0.72rem; color:var(--text-dim); margin-top:0.2rem;">Mods 102, 104, 107 • Immediate</div>
+            </button>
+
+            <button class="preset-card" onclick="app.applyPreset('conduitBending')">
+              <div style="display:flex; justify-content:space-between; font-size:0.68rem; font-weight:800; color:var(--emerald);">
+                <span>FIELD CRAFT</span><span class="mono">15 Qs</span>
+              </div>
+              <div style="font-weight:800; font-size:0.88rem; margin-top:0.25rem;">Conduit, Bending & Raceways</div>
+              <div style="font-size:0.72rem; color:var(--text-dim); margin-top:0.2rem;">Mods 106, 110, 111 • Immediate</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Module & Parameter Builder -->
+        <div class="config-grid">
+          <div class="card space-y-sm">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <div>
+                <h3 style="font-size:0.85rem; font-weight:800; text-transform:uppercase;">1. Select Curriculum Modules (101–116)</h3>
+                <p style="font-size:0.72rem; color:var(--text-dim);">Click modules to include/exclude (Module 109 omitted per IEC sequence)</p>
+              </div>
+              <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                <button class="btn btn-ghost btn-sm" onclick="app.setAllModules(true)">All</button>
+                <button class="btn btn-ghost btn-sm" onclick="app.setModuleRange(101,108)">101–108</button>
+                <button class="btn btn-ghost btn-sm" onclick="app.setModuleRange(110,116)">110–116</button>
+                <button class="btn btn-ghost btn-sm" onclick="app.setAllModules(false)">Clear</button>
+              </div>
+            </div>
+            <div id="module-pills-container" class="mod-grid"></div>
+          </div>
+
+          <div class="card space-y-sm">
+            <h3 style="font-size:0.85rem; font-weight:800; text-transform:uppercase; padding-bottom:0.5rem; border-bottom:1px solid var(--border-soft);">
+              2. Feedback Timing & Length
+            </h3>
+
+            <div class="space-y-sm">
+              <div class="mode-box active" id="mode-box-immediate" onclick="app.setFeedbackMode('immediate')">
+                <input type="radio" name="fbMode" checked style="width:auto; margin-top:3px;" />
+                <div>
+                  <div style="font-weight:800; font-size:0.82rem;">Immediate Feedback Mode</div>
+                  <div style="font-size:0.72rem; color:var(--text-dim);">Grades each choice right away with step-by-step math and NEC® citations.</div>
+                </div>
+              </div>
+
+              <div class="mode-box" id="mode-box-post" onclick="app.setFeedbackMode('post')">
+                <input type="radio" name="fbMode" style="width:auto; margin-top:3px;" />
+                <div>
+                  <div style="font-weight:800; font-size:0.82rem;">Post-Test Review Mode</div>
+                  <div style="font-size:0.72rem; color:var(--text-dim);">Simulates a proctored exam with question flagging and full scorecard at submission.</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="lbl">Number of Questions</label>
+              <div class="count-grid" id="count-grid">
+                <button class="count-btn" data-cnt="5" onclick="app.setQuestionCount(5)">5 Qs</button>
+                <button class="count-btn" data-cnt="10" onclick="app.setQuestionCount(10)">10 Qs</button>
+                <button class="count-btn" data-cnt="15" onclick="app.setQuestionCount(15)">15 Qs</button>
+                <button class="count-btn active" data-cnt="25" onclick="app.setQuestionCount(25)">25 Qs</button>
+                <button class="count-btn" data-cnt="30" onclick="app.setQuestionCount(30)">30 Qs</button>
+                <button class="count-btn" data-cnt="50" onclick="app.setQuestionCount(50)">50 Qs</button>
+              </div>
+            </div>
+
+            <div style="padding:0.7rem; border-radius:10px; background:var(--bg-sub); border:1px solid var(--border-soft); display:flex; justify-content:space-between; align-items:center; font-size:0.78rem;">
+              <span style="color:var(--text-muted); font-weight:600;">Matching Pool Size:</span>
+              <strong class="mono" style="color:var(--amber-dark);" id="pool-size-label">65 Questions</strong>
+            </div>
+
+            <button class="btn btn-amber w-full" style="padding:0.85rem; font-size:0.85rem;" onclick="app.startQuiz()">
+              ▶ START STUDY SESSION
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B: Active Quiz Workspace -->
+      <div id="quiz-active-view" class="hidden space-y">
+        <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <button class="btn btn-ghost btn-sm" onclick="app.exitQuiz()">← Exit</button>
+            <span class="mono" style="font-size:0.72rem; font-weight:800; padding:0.25rem 0.6rem; border-radius:7px; background:var(--amber-bg); color:var(--amber-dark);" id="q-mod-badge">MODULE 101</span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:0.85rem;">
+            <span style="font-size:0.72rem; font-weight:700; color:var(--sky);" id="q-mode-label">Immediate Feedback</span>
+            <span class="mono" style="font-size:0.82rem; font-weight:800;" id="q-progress-text">1 / 25</span>
+            <div style="width:110px;" class="prog-track">
+              <div class="prog-fill" id="q-progress-bar" style="width:4%; background:var(--amber);"></div>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="q-flag-btn" onclick="app.toggleFlag()" title="Bookmark Question">🚩 Flag</button>
+          </div>
+        </div>
+
+        <div class="card space-y-sm">
+          <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--text-dim);">
+            <span class="mono" style="font-weight:700; color:var(--amber-dark);" id="q-id-label">ID: Q101-01</span>
+            <span>Keys 1–4 / A–D to select • Enter for Next</span>
+          </div>
+
+          <h3 style="font-size:1.1rem; font-weight:800; line-height:1.45;" id="q-prompt-text">Question text</h3>
+
+          <div id="q-options-list" class="space-y-sm"></div>
+
+          <div id="q-feedback-panel" class="hidden feedback-box space-y-sm">
+            <div style="font-weight:900;" id="q-feedback-title"></div>
+            <div id="q-feedback-body" style="line-height:1.55;"></div>
+            <div class="mono" style="font-size:0.74rem; padding-top:0.5rem; border-top:1px solid rgba(148,163,184,0.25);">
+              📚 Citation: <strong id="q-feedback-citation"></strong>
+            </div>
+          </div>
+
+          <div style="padding-top:0.75rem; border-top:1px solid var(--border-soft); display:flex; justify-content:space-between; gap:0.5rem;">
+            <button class="btn btn-ghost" id="q-prev-btn" onclick="app.prevQuestion()">← Previous</button>
+            <div style="display:flex; gap:0.5rem;">
+              <button class="btn btn-amber" id="q-next-btn" onclick="app.nextQuestion()">Next Question →</button>
+              <button class="btn btn-emerald hidden" id="q-submit-btn" onclick="app.finishQuiz()">Submit & Sync Results ✓</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card space-y-sm">
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700;">
+            <span>Question Navigator Palette</span>
+            <span style="color:var(--text-dim);">Blue dot = Flagged</span>
+          </div>
+          <div id="q-palette-grid" class="palette-grid"></div>
+        </div>
+      </div>
+
+      <!-- 1C: Results Scorecard -->
+      <div id="quiz-results-view" class="hidden space-y">
+        <div class="card space-y">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+            <div>
+              <span style="font-size:0.72rem; font-weight:800; padding:0.25rem 0.65rem; border-radius:999px; background:var(--sky-bg); color:var(--sky);">
+                Saved Offline & Queued for Cloud Sync
+              </span>
+              <h2 style="font-size:1.65rem; font-weight:900; margin-top:0.4rem;">Examination Scorecard</h2>
+              <p style="font-size:0.85rem; color:var(--text-muted);" id="res-verdict">IEC passing threshold is 70%.</p>
+            </div>
+            <div id="res-score-badge" style="padding:1rem 1.4rem; border-radius:16px; border:2px solid #10b981; background:var(--emerald-bg); text-align:center;">
+              <div style="font-size:2rem; font-weight:900;" id="res-pct">85%</div>
+              <div class="mono" style="font-size:0.78rem; font-weight:700;" id="res-frac">17 / 20</div>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="font-size:0.75rem; text-transform:uppercase; color:var(--text-dim); margin-bottom:0.6rem;">Module Performance Breakdown</h4>
+            <div id="res-mod-breakdown" class="grid-3"></div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.6rem; padding-top:0.75rem; border-top:1px solid var(--border-soft);">
+            <button class="btn btn-amber" id="res-retake-missed-btn" onclick="app.retakeMissed()">↻ Retake Missed Questions</button>
+            <button class="btn btn-ghost" onclick="app.switchTab('leaderboard')">🏆 View Live Leaderboard</button>
+            <button class="btn btn-ghost" onclick="app.resetQuizView()">⚙ Configure New Quiz</button>
+          </div>
+        </div>
+
+        <div class="card space-y-sm">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <h3 style="font-size:1rem; font-weight:800;">Complete Answer Key, Derivations & Citations</h3>
+            <div style="display:flex; gap:0.4rem;">
+              <button class="btn btn-ghost btn-sm" onclick="app.renderReviewList('all')">Show All</button>
+              <button class="btn btn-danger btn-sm" onclick="app.renderReviewList('missed')">Missed Only</button>
+            </div>
+          </div>
+          <div id="res-review-list" class="space-y-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: NEC® CODE LOOKUP SPEED-TRAINER                               -->
+    <!-- =================================================================== -->
+    <section id="view-speed" class="hidden space-y">
+      <div class="hero">
+        <div>
+          <span class="hero-tag">Module 105 Code Navigation Trainer</span>
+          <h2>NEC® Code Lookup Speed-Trainer ("Beat the Clock")</h2>
+          <p>
+            Grab your physical NEC® codebook! Practice navigating the NEC® Index and Chapter structure under exam pressure—locate the exact Article & Section before the 90-second timer expires.
+          </p>
+        </div>
+        <div class="stat-trio">
+          <div class="stat-box">
+            <div class="stat-val mono" style="color:#fbbf24" id="spd-timer">01:30</div>
+            <div class="stat-lbl">Clock</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val mono" style="color:#10b981" id="spd-score">0</div>
+            <div class="stat-lbl">Points</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val mono" style="color:#38bdf8" id="spd-streak">0🔥</div>
+            <div class="stat-lbl">Streak</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card space-y">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border-soft);">
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button class="btn btn-amber" onclick="app.startSpeedRound(true)">▶ Start 90s Timed Sprint</button>
+            <button class="btn btn-ghost" onclick="app.startSpeedRound(false)">Untimed Practice</button>
+          </div>
+          <div class="mono" style="font-size:0.78rem;">Personal Best: <strong style="color:var(--amber-dark);" id="spd-best-label">0 pts</strong></div>
+        </div>
+
+        <div class="space-y-sm">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span style="font-size:0.75rem; font-weight:800; color:var(--sky);" id="spd-topic">NEC® Lookup Challenge</span>
+            <button class="btn btn-ghost btn-sm" onclick="document.getElementById('spd-hint-box').classList.remove('hidden')">💡 Reveal NEC® Index Hint</button>
+          </div>
+
+          <h3 style="font-size:1.08rem; font-weight:800;" id="spd-prompt">Click Start 90s Timed Sprint or Untimed Practice above to begin!</h3>
+
+          <div id="spd-hint-box" class="hidden" style="padding:0.8rem; border-radius:10px; background:var(--amber-bg); border:1px solid rgba(245,158,11,0.4); font-size:0.8rem;">
+            <strong>🧭 NEC® Index Path:</strong> <span class="mono" id="spd-hint"></span>
+          </div>
+
+          <div id="spd-options" class="grid-2"></div>
+
+          <div id="spd-feedback" class="hidden feedback-box space-y-sm">
+            <div style="font-weight:900;" id="spd-fb-title"></div>
+            <p id="spd-fb-detail"></p>
+            <button class="btn btn-amber btn-sm" onclick="app.nextSpeedQuestion()">Next Lookup Challenge →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card space-y-sm">
+        <h4 style="font-size:0.75rem; text-transform:uppercase; color:var(--text-dim);">NEC® 9-Chapter Architecture (Section 90.3)</h4>
+        <div class="grid-3" style="font-size:0.78rem;">
+          <div style="padding:0.75rem; border-radius:10px; background:var(--bg-sub); border:1px solid var(--border-soft);">
+            <strong style="color:var(--amber-dark);">Chapters 1–4 (General)</strong>
+            <p style="color:var(--text-muted); margin-top:0.2rem;">1: General • 2: Wiring & Protection • 3: Wiring Methods • 4: General Use Equipment</p>
+          </div>
+          <div style="padding:0.75rem; border-radius:10px; background:var(--bg-sub); border:1px solid var(--border-soft);">
+            <strong style="color:var(--sky);">Chapters 5–7 (Special)</strong>
+            <p style="color:var(--text-muted); margin-top:0.2rem;">5: Special Occupancies • 6: Special Equipment (Pools 680, Signs 600) • 7: Special Conditions</p>
+          </div>
+          <div style="padding:0.75rem; border-radius:10px; background:var(--bg-sub); border:1px solid var(--border-soft);">
+            <strong style="color:var(--emerald);">Ch. 8, Ch. 9 & Annexes</strong>
+            <p style="color:var(--text-muted); margin-top:0.2rem;">8: Communications • 9: Conduit/Conductor Tables • Annexes A–K: Informational Only</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: INTERACTIVE SVG VISUALS & SCHEMATICS                         -->
+    <!-- =================================================================== -->
+    <section id="view-visuals" class="hidden space-y">
+      <div class="card space-y-sm">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem;">
+          <div>
+            <h3 style="font-size:1rem; font-weight:800;">Interactive 3-Way + 4-Way Switching Circuit Simulator (Module 114)</h3>
+            <p style="font-size:0.76rem; color:var(--text-dim);">Click any switch button below to flip its internal contacts and trace live 120V hot and traveler paths.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+            <button class="btn btn-ghost btn-sm" onclick="app.toggleSim('sw1')">3-Way #1 (<span id="sim-lbl-sw1" style="color:var(--amber-dark);">UP</span>)</button>
+            <button class="btn btn-ghost btn-sm" onclick="app.toggleSim('sw4')">4-Way (<span id="sim-lbl-sw4" style="color:var(--sky);">STRAIGHT</span>)</button>
+            <button class="btn btn-ghost btn-sm" onclick="app.toggleSim('sw2')">3-Way #2 (<span id="sim-lbl-sw2" style="color:var(--amber-dark);">UP</span>)</button>
+          </div>
+        </div>
+
+        <div style="background:#090d16; border:1px solid #334155; border-radius:14px; padding:0.75rem; overflow-x:auto;">
+          <svg viewBox="0 0 820 220" style="width:100%; min-width:640px; height:auto; display:block;">
+            <rect x="15" y="25" width="95" height="165" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+            <text x="62" y="50" fill="#f8fafc" font-size="11" font-weight="bold" text-anchor="middle">120V PANEL</text>
+            <circle cx="92" cy="80" r="5" fill="#ef4444"/>
+            <text x="52" y="84" fill="#fca5a5" font-size="10" font-family="monospace" text-anchor="middle">HOT (L1)</text>
+            <circle cx="92" cy="165" r="5" fill="#e2e8f0"/>
+            <text x="52" y="169" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">NEUTRAL</text>
+
+            <line x1="97" y1="80" x2="185" y2="80" stroke="#ef4444" stroke-width="3.5"/>
+            <text x="142" y="70" fill="#f87171" font-size="10" font-family="monospace" text-anchor="middle">120V Feed</text>
+
+            <!-- 3-Way #1 -->
+            <rect x="175" y="35" width="120" height="100" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+            <text x="235" y="53" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">3-WAY #1 (SPDT)</text>
+            <circle cx="190" cy="80" r="6" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="190" y="99" fill="#fbbf24" font-size="9" font-weight="bold" text-anchor="middle">C (Dark)</text>
+            <circle cx="278" cy="65" r="5" fill="#eab308"/>
+            <circle cx="278" cy="110" r="5" fill="#eab308"/>
+            <line id="svg-b1" x1="190" y1="80" x2="278" y2="65" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Travelers 1 -->
+            <line id="svg-t1a" x1="283" y1="65" x2="365" y2="65" stroke="#ef4444" stroke-width="3"/>
+            <line id="svg-t1b" x1="283" y1="110" x2="365" y2="110" stroke="#64748b" stroke-width="3"/>
+
+            <!-- 4-Way -->
+            <rect x="355" y="35" width="125" height="100" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+            <text x="417" y="53" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">4-WAY SWITCH</text>
+            <circle cx="370" cy="65" r="5" fill="#eab308"/><circle cx="370" cy="110" r="5" fill="#eab308"/>
+            <circle cx="465" cy="65" r="5" fill="#eab308"/><circle cx="465" cy="110" r="5" fill="#eab308"/>
+            <line id="svg-b4a" x1="370" y1="65" x2="465" y2="65" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+            <line id="svg-b4b" x1="370" y1="110" x2="465" y2="110" stroke="#64748b" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Travelers 2 -->
+            <line id="svg-t2a" x1="470" y1="65" x2="545" y2="65" stroke="#ef4444" stroke-width="3"/>
+            <line id="svg-t2b" x1="470" y1="110" x2="545" y2="110" stroke="#64748b" stroke-width="3"/>
+
+            <!-- 3-Way #2 -->
+            <rect x="535" y="35" width="120" height="100" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+            <text x="595" y="53" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">3-WAY #2 (SPDT)</text>
+            <circle cx="550" cy="65" r="5" fill="#eab308"/><circle cx="550" cy="110" r="5" fill="#eab308"/>
+            <circle cx="640" cy="80" r="6" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+            <text x="640" y="99" fill="#fbbf24" font-size="9" font-weight="bold" text-anchor="middle">C (Dark)</text>
+            <line id="svg-b2" x1="550" y1="65" x2="640" y2="80" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Switch Leg & Lamp -->
+            <line id="svg-leg" x1="646" y1="80" x2="725" y2="80" stroke="#ef4444" stroke-width="3.5"/>
+            <circle id="svg-glow" cx="755" cy="110" r="34" fill="#facc15" opacity="0.28"/>
+            <circle id="svg-bulb" cx="755" cy="110" r="22" fill="#facc15" stroke="#fef08a" stroke-width="2.5"/>
+            <text id="svg-lamp-txt" x="755" y="114" fill="#0f172a" font-size="10" font-weight="900" text-anchor="middle">ON</text>
+            <line x1="725" y1="80" x2="740" y2="93" stroke="#ef4444" stroke-width="3"/>
+
+            <!-- Neutral Return -->
+            <polyline points="97,165 740,165 740,128" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+            <text x="415" y="182" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">Continuous Grounded Neutral Return (Never Switched per NEC 404.2(B))</text>
+          </svg>
+        </div>
+
+        <div id="sim-status-bar" class="mono" style="font-size:0.76rem; padding:0.65rem 0.85rem; border-radius:10px; background:var(--emerald-bg); border:1px solid rgba(16,185,129,0.4); color:var(--emerald);">
+          ✓ COMPLETE CIRCUIT: 120V flows through Top Traveler → 4-Way Straight → 3-Way #2 Common → Luminaire ON.
+        </div>
+      </div>
+
+      <!-- Visual Identification Cards -->
+      <div id="visual-cards-container" class="grid-3"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: BOX FILL & FIELD MATH LAB                                    -->
+    <!-- =================================================================== -->
+    <section id="view-lab" class="hidden space-y">
+      <!-- NEC 314.16 Box Fill Calculator -->
+      <div class="card space-y-sm" style="border-color:rgba(245,158,11,0.45);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; padding-bottom:0.65rem; border-bottom:1px solid var(--border-soft);">
+          <div>
+            <h3 style="font-size:1.05rem; font-weight:800;">NEC® Article 314.16 Box Fill Calculator (Module 112.3)</h3>
+            <p style="font-size:0.75rem; color:var(--text-dim);">Calculates conductor, clamp, support stud, device yoke (2×), and EGC (314.16(B)(5)) cubic-inch allowances.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="app.resetBoxFill()">Reset Inputs</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="space-y-sm">
+            <div>
+              <label class="lbl">Box Size (NEC Table 314.16(A))</label>
+              <select id="bf-box" onchange="app.calcBoxFill()">
+                <option value="21.0" selected>4" × 1-1/2" Square Box (21.0 cu. in.)</option>
+                <option value="30.3">4" × 2-1/8" Square Deep Box (30.3 cu. in.)</option>
+                <option value="29.5">4-11/16" × 1-1/2" Square Box (29.5 cu. in.)</option>
+                <option value="42.0">4-11/16" × 2-1/8" Square Deep (42.0 cu. in.)</option>
+                <option value="14.0">3" × 2" × 2-3/4" Device Box (14.0 cu. in.)</option>
+                <option value="18.0">3" × 2" × 3-1/2" Deep Device Box (18.0 cu. in.)</option>
+                <option value="15.5">4" × 1-1/2" Round/Octagonal (15.5 cu. in.)</option>
+                <option value="21.5">4" × 2-1/8" Round/Octagonal (21.5 cu. in.)</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl">Extension / Plaster Ring</label>
+              <select id="bf-ring" onchange="app.calcBoxFill()">
+                <option value="0" selected>None (0.0 cu. in.)</option>
+                <option value="3.6">1-Gang Raised Plaster Ring 1/2" (+3.6 cu. in.)</option>
+                <option value="5.5">1-Gang Raised Plaster Ring 5/8" (+5.5 cu. in.)</option>
+                <option value="10.3">2-Gang Raised Plaster Ring 5/8" (+10.3 cu. in.)</option>
+                <option value="21.0">4" × 1-1/2" Square Extension Ring (+21.0 cu. in.)</option>
+              </select>
+            </div>
+            <div style="font-size:0.72rem; color:var(--text-dim); padding:0.65rem; border-radius:10px; background:var(--bg-sub);">
+              <strong>NEC 314.16(B) Summary:</strong><br/>
+              • Each external conductor = 1×<br/>
+              • Pigtails inside box = 0× (Free)<br/>
+              • Internal clamps = 1× largest wire<br/>
+              • Device yoke/strap = 2× largest wire on yoke<br/>
+              • EGCs = 1× 1st EGC + 0.25× each add'l EGC
+            </div>
+          </div>
+
+          <div class="space-y-sm">
+            <div class="grid-3">
+              <div><label class="lbl">#14 (2.00)</label><input type="number" id="bf-14" min="0" value="4" oninput="app.calcBoxFill()" /></div>
+              <div><label class="lbl">#12 (2.25)</label><input type="number" id="bf-12" min="0" value="2" oninput="app.calcBoxFill()" /></div>
+              <div><label class="lbl">#10 (2.50)</label><input type="number" id="bf-10" min="0" value="0" oninput="app.calcBoxFill()" /></div>
+              <div><label class="lbl">#8 (3.00)</label><input type="number" id="bf-8" min="0" value="0" oninput="app.calcBoxFill()" /></div>
+              <div><label class="lbl">#6 (5.00)</label><input type="number" id="bf-6" min="0" value="0" oninput="app.calcBoxFill()" /></div>
+              <div><label class="lbl">Yokes (2×)</label><input type="number" id="bf-yoke" min="0" value="1" oninput="app.calcBoxFill()" /></div>
+            </div>
+            <div class="grid-2">
+              <div><label class="lbl">EGC Count</label><input type="number" id="bf-egc" min="0" value="2" oninput="app.calcBoxFill()" /></div>
+              <div>
+                <label class="lbl">Largest EGC</label>
+                <select id="bf-egc-sz" onchange="app.calcBoxFill()">
+                  <option value="2.00">#14 AWG (2.00)</option>
+                  <option value="2.25" selected>#12 AWG (2.25)</option>
+                  <option value="2.50">#10 AWG (2.50)</option>
+                  <option value="3.00">#8 AWG (3.00)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:1rem; font-size:0.76rem; font-weight:600;">
+              <label style="display:flex; align-items:center; gap:0.35rem; cursor:pointer;">
+                <input type="checkbox" id="bf-clamp" checked onchange="app.calcBoxFill()" style="width:auto;" /> Internal Clamps (+1×)
+              </label>
+              <label style="display:flex; align-items:center; gap:0.35rem; cursor:pointer;">
+                <input type="checkbox" id="bf-stud" onchange="app.calcBoxFill()" style="width:auto;" /> Fixture Stud (+1×)
+              </label>
+            </div>
+          </div>
+
+          <div style="padding:1rem; border-radius:14px; background:var(--bg-sub); border:1px solid var(--border-soft); display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="space-y-sm">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-dim);">Code Verdict</span>
+                <span id="bf-badge" style="font-size:0.72rem; font-weight:900; padding:0.2rem 0.6rem; border-radius:999px; background:var(--emerald-bg); color:var(--emerald);">✓ PASS</span>
+              </div>
+              <div class="mono" style="display:flex; justify-content:space-between; align-items:baseline;">
+                <div><strong style="font-size:1.55rem; color:var(--amber-dark);" id="bf-req">19.56</strong> <span style="font-size:0.72rem;">req</span></div>
+                <div><strong style="font-size:1.15rem;" id="bf-avail">21.00</strong> <span style="font-size:0.72rem;">cu.in. avail</span></div>
+              </div>
+              <div class="prog-track"><div class="prog-fill" id="bf-bar" style="width:93%; background:#10b981;"></div></div>
+              <div id="bf-details" class="mono" style="font-size:0.72rem; color:var(--text-muted); padding-top:0.5rem; border-top:1px solid var(--border-soft);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ohm's Law, Conduit Offset & Inverse Square Law -->
+      <div class="grid-2">
+        <div class="card space-y-sm">
+          <h3 style="font-size:0.95rem; font-weight:800;">Ohm's Law & Power Wheel Solver (Mods 102 & 104)</h3>
+          <p style="font-size:0.74rem; color:var(--text-dim);">Enter any two values to compute E, I, R, P and operating cost.</p>
+          <div class="grid-2">
+            <div><label class="lbl">Voltage E (Volts)</label><input type="number" id="ohm-e" placeholder="e.g. 240" /></div>
+            <div><label class="lbl">Current I (Amps)</label><input type="number" id="ohm-i" placeholder="e.g. 18" /></div>
+            <div><label class="lbl">Resistance R (Ohms)</label><input type="number" id="ohm-r" placeholder="e.g. 13.33" /></div>
+            <div><label class="lbl">Power P (Watts)</label><input type="number" id="ohm-p" placeholder="e.g. 4320" /></div>
+            <div><label class="lbl">Run Hours</label><input type="number" id="ohm-hrs" value="12" /></div>
+            <div><label class="lbl">Rate ($/kWh)</label><input type="number" id="ohm-rate" step="0.01" value="0.13" /></div>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-amber" style="flex:1;" onclick="app.solveOhms()">Solve Circuit</button>
+            <button class="btn btn-ghost" onclick="app.clearOhms()">Clear</button>
+          </div>
+          <div id="ohm-out" class="hidden mono" style="padding:0.75rem; border-radius:10px; background:var(--bg-sub); font-size:0.75rem;"></div>
+        </div>
+
+        <div class="card space-y-sm">
+          <h3 style="font-size:0.95rem; font-weight:800;">Conduit Offset & 3-4-5 Squaring Solver (Mods 102 & 110)</h3>
+          <div class="grid-2">
+            <div><label class="lbl">Obstruction Height (in)</label><input type="number" id="bend-h" placeholder="e.g. 10" /></div>
+            <div>
+              <label class="lbl">Bend Angle</label>
+              <select id="bend-ang">
+                <option value="10">10° (Mult 6.0 | Shrink 1/16")</option>
+                <option value="22.5">22.5° (Mult 2.6 | Shrink 3/16")</option>
+                <option value="30" selected>30° (Mult 2.0 | Shrink 1/4")</option>
+                <option value="45">45° (Mult 1.414 | Shrink 3/8")</option>
+                <option value="60">60° (Mult 1.15 | Shrink 1/2")</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-amber w-full" onclick="app.solveOffset()">Calculate Center-to-Center & Shrink</button>
+          <div id="bend-out" class="hidden mono" style="padding:0.75rem; border-radius:10px; background:var(--bg-sub); font-size:0.75rem;"></div>
+
+          <div style="padding-top:0.65rem; border-top:1px solid var(--border-soft);" class="space-y-sm">
+            <div style="font-size:0.76rem; font-weight:700;">3-4-5 Right Triangle Squaring (c² = a² + b²)</div>
+            <div class="grid-3">
+              <input type="number" id="tri-a" placeholder="Side A (ft)" />
+              <input type="number" id="tri-b" placeholder="Side B (ft)" />
+              <button class="btn btn-ghost" onclick="app.solveTri()">Solve C</button>
+            </div>
+            <div id="tri-out" class="hidden mono" style="font-size:0.75rem; color:var(--sky);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card space-y-sm">
+        <h3 style="font-size:0.95rem; font-weight:800;">Inverse Square Law Lighting Calculator (Module 115.1)</h3>
+        <div class="grid-4" style="align-items:end;">
+          <div><label class="lbl">Initial Illuminance FC₁</label><input type="number" id="lt-fc1" value="100" /></div>
+          <div><label class="lbl">Initial Height D₁ (ft)</label><input type="number" id="lt-d1" value="10" /></div>
+          <div><label class="lbl">New Height D₂ (ft)</label><input type="number" id="lt-d2" value="20" /></div>
+          <button class="btn btn-amber" onclick="app.solveLight()">Compute Footcandles</button>
+        </div>
+        <div id="lt-out" class="mono" style="padding:0.75rem; border-radius:10px; background:var(--bg-sub); font-size:0.75rem;">
+          FC₂ = FC₁ × (D₁ / D₂)² → At 20 ft, 100 FC drops to <strong>25.00 Footcandles</strong> (~269.1 Lux).
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: MY PROGRESS DASHBOARD                                        -->
+    <!-- =================================================================== -->
+    <section id="view-progress" class="hidden space-y">
+      <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+        <div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+            <h2 style="font-size:1.45rem; font-weight:900;" id="dash-name">Christian</h2>
+            <span class="mono" style="font-size:0.7rem; padding:0.2rem 0.55rem; border-radius:6px; background:var(--sky-bg); color:var(--sky);" id="dash-pin-status">Open Profile</span>
+          </div>
+          <p style="font-size:0.75rem; color:var(--text-dim); margin-top:0.2rem;">Stats save locally and sync automatically to Firebase Room IEC-2026-SEM1.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+          <button class="btn btn-amber btn-sm" onclick="app.startWeakSpotDrill()">🎯 Weak-Spot Drill</button>
+          <button class="btn btn-ghost btn-sm" onclick="app.practiceMissedQueue()">↻ Missed Queue (<span id="dash-missed-cnt">0</span>)</button>
+          <button class="btn btn-ghost btn-sm" onclick="app.exportJSON()">⬇ Export JSON</button>
+          <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+            ⬆ Import JSON
+            <input type="file" accept=".json" onchange="app.importJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--text-dim);">Overall Accuracy</div>
+          <div style="font-size:1.75rem; font-weight:900; color:var(--amber-dark); margin-top:0.2rem;" id="kpi-avg">0%</div>
+          <div style="font-size:0.7rem; color:var(--text-dim);">Target: ≥70% Passing</div>
+        </div>
+        <div class="card">
+          <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--text-dim);">Questions Answered</div>
+          <div style="font-size:1.75rem; font-weight:900; margin-top:0.2rem;" id="kpi-total">0</div>
+          <div style="font-size:0.7rem; color:var(--emerald); font-weight:700;" id="kpi-correct">0 Correct</div>
+        </div>
+        <div class="card">
+          <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--text-dim);">NEC Speed Best</div>
+          <div style="font-size:1.75rem; font-weight:900; color:var(--sky); margin-top:0.2rem;" id="kpi-nec">0 pts</div>
+          <div style="font-size:0.7rem; color:var(--text-dim);">90s Code Lookup</div>
+        </div>
+        <div class="card">
+          <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--text-dim);">Missed Queue</div>
+          <div style="font-size:1.75rem; font-weight:900; color:var(--red); margin-top:0.2rem;" id="kpi-missed">0</div>
+          <div style="font-size:0.7rem; color:var(--text-dim);">Auto-clears when mastered</div>
+        </div>
+      </div>
+
+      <div class="card space-y-sm">
+        <h3 style="font-size:0.95rem; font-weight:800;">Module Mastery Breakdown (Click any module for a 10-question drill)</h3>
+        <div id="dash-mod-grid" class="grid-3"></div>
+      </div>
+
+      <div class="card space-y-sm">
+        <h3 style="font-size:0.95rem; font-weight:800;">Recent Exam & Drill History</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Scope</th><th>Mode</th><th>Score</th><th>Result</th></tr>
+            </thead>
+            <tbody id="dash-history-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 6: LIVE STUDY GROUP LEADERBOARD                                 -->
+    <!-- =================================================================== -->
+    <section id="view-leaderboard" class="hidden space-y">
+      <div class="hero">
+        <div>
+          <span class="hero-tag" id="lb-room-tag">Room: IEC-2026-SEM1 • Real-Time Sync</span>
+          <h2>IEC Study Group Leaderboard</h2>
+          <p>Live cross-device rankings across all apprentices connected to your Firebase room. Offline sessions reconcile automatically when reconnected.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <button class="btn btn-emerald" onclick="app.syncNow()">↻ Sync Now</button>
+          <button class="btn btn-ghost" style="background:rgba(15,23,42,0.8); color:#38bdf8; border-color:rgba(56,189,248,0.4);" onclick="app.openCloudModal()">🔗 Invite Link</button>
+          <button class="btn btn-amber" onclick="app.openProfileModal()">⚙ Profiles & Admin</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Apprentice</th>
+                <th>Sync</th>
+                <th>Quizzes</th>
+                <th>Answered</th>
+                <th>Avg Accuracy</th>
+                <th>NEC Speed Best</th>
+                <th>Top Mastered</th>
+              </tr>
+            </thead>
+            <tbody id="lb-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: PROFILE SWITCHER, POST-CREATION PIN & GROUP ADMIN CONTROLS   -->
+  <!-- ===================================================================== -->
+  <div id="modal-profile" class="hidden modal-backdrop">
+    <div class="modal-card space-y">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:0.65rem; border-bottom:1px solid var(--border-soft);">
+        <div>
+          <h3 style="font-size:1.1rem; font-weight:900;">Apprentice Profiles, PIN Security & Admin</h3>
+          <p style="font-size:0.74rem; color:var(--text-dim);">Switch profiles, add/change a 4-digit PIN anytime, or unlock Group Admin tools.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="app.closeProfileModal()">✕</button>
+      </div>
+
+      <!-- Existing Profiles Grid -->
+      <div class="space-y-sm">
+        <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-dim);">Study Group Profiles (Click to Switch)</div>
+        <div id="profile-list-grid" class="grid-2"></div>
+      </div>
+
+      <!-- PIN Verification Prompt when switching into locked profile -->
+      <div id="pin-prompt-box" class="hidden" style="padding:0.85rem; border-radius:12px; background:var(--amber-bg); border:1px solid var(--amber);">
+        <div style="font-size:0.78rem; font-weight:800; margin-bottom:0.45rem;" id="pin-prompt-title">Enter 4-Digit PIN:</div>
+        <div style="display:flex; gap:0.45rem;">
+          <input type="password" id="pin-prompt-input" maxlength="6" placeholder="PIN" class="mono" />
+          <button class="btn btn-amber btn-sm" onclick="app.verifySwitchPin()">Unlock</button>
+          <button class="btn btn-ghost btn-sm" onclick="app.cancelSwitchPin()">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Active Profile Settings: Rename & Post-Creation PIN Management -->
+      <div style="padding:0.9rem; border-radius:12px; background:var(--bg-sub); border:1px solid var(--border-soft);" class="space-y-sm">
+        <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--sky);">
+          Active Profile Settings (<span id="modal-active-prof-lbl">Christian</span>)
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="lbl">Rename Display Name</label>
+            <div style="display:flex; gap:0.4rem;">
+              <input type="text" id="edit-prof-name" placeholder="Display Name" />
+              <button class="btn btn-ghost btn-sm" onclick="app.renameActiveProfile()">Save</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="lbl">Set / Update 4-Digit PIN (Optional)</label>
+            <div style="display:flex; gap:0.4rem;">
+              <input type="password" id="edit-prof-pin" maxlength="6" placeholder="e.g. 1234" class="mono" />
+              <button class="btn btn-amber btn-sm" onclick="app.updateActivePin()">Set PIN</button>
+              <button class="btn btn-danger btn-sm" onclick="app.removeActivePin()" title="Remove PIN">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add New Member Profile (with Duplicate Name Guard) -->
+      <div style="padding-top:0.75rem; border-top:1px solid var(--border-soft);" class="space-y-sm">
+        <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--emerald);">+ Add New Study Group Member</div>
+        <div class="grid-3">
+          <div style="grid-column: span 2;">
+            <label class="lbl">Apprentice Name *</label>
+            <input type="text" id="new-prof-name" placeholder="e.g. Alex R." />
+          </div>
+          <div>
+            <label class="lbl">4-Digit PIN (Optional)</label>
+            <input type="password" id="new-prof-pin" maxlength="6" placeholder="Optional" class="mono" />
+          </div>
+        </div>
+        <button class="btn btn-emerald w-full" onclick="app.createNewProfile()">Create & Switch to Profile</button>
+      </div>
+
+      <!-- GROUP ADMIN CONTROLS -->
+      <div style="padding:0.95rem; border-radius:12px; background:var(--bg-sub); border:1.5px solid rgba(245,158,11,0.45);" class="space-y-sm">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:0.76rem; font-weight:900; text-transform:uppercase; color:var(--amber-dark);">🛡️ Group Admin Controls</span>
+          <span class="mono" style="font-size:0.7rem; color:var(--text-dim);" id="admin-lock-status">Locked (Default: 2026)</span>
+        </div>
+
+        <div id="admin-unlock-row" style="display:flex; gap:0.45rem;">
+          <input type="password" id="admin-passcode-input" placeholder="Enter Admin Passcode (2026)" class="mono" />
+          <button class="btn btn-amber btn-sm" onclick="app.unlockAdmin()">Unlock Admin</button>
+        </div>
+
+        <div id="admin-panel-body" class="hidden space-y-sm">
+          <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+            <button class="btn btn-amber btn-sm" onclick="app.mergeDuplicateProfiles()">🧬 Merge Duplicate Names</button>
+            <button class="btn btn-ghost btn-sm" onclick="app.lockAdmin()">🔒 Lock Admin</button>
+          </div>
+
+          <div class="grid-2" style="padding-top:0.4rem;">
+            <div>
+              <label class="lbl">Change Admin Passcode</label>
+              <div style="display:flex; gap:0.35rem;">
+                <input type="text" id="new-admin-passcode" placeholder="New passcode" class="mono" />
+                <button class="btn btn-ghost btn-sm" onclick="app.changeAdminPasscode()">Update</button>
+              </div>
+            </div>
+            <div>
+              <label class="lbl">Admin Delete / Reset PIN on Member</label>
+              <div style="display:flex; gap:0.35rem;">
+                <select id="admin-target-select"></select>
+                <button class="btn btn-ghost btn-sm" onclick="app.adminClearMemberPin()" title="Remove Member PIN">Reset PIN</button>
+                <button class="btn btn-danger btn-sm" onclick="app.adminDeleteMember()" title="Delete from Local & Firebase">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: CLOUD SYNC DIAGNOSTICS & SHAREABLE INVITE LINK               -->
+  <!-- ===================================================================== -->
+  <div id="modal-cloud" class="hidden modal-backdrop">
+    <div class="modal-card space-y">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:0.65rem; border-bottom:1px solid var(--border-soft);">
+        <div>
+          <h3 style="font-size:1.1rem; font-weight:900;">Live Firebase Cloud Sync & Invite Link</h3>
+          <p style="font-size:0.74rem; color:var(--text-dim);">Pre-connected to your Firebase database with automatic offline queuing.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="app.closeCloudModal()">✕</button>
+      </div>
+
+      <div style="padding:0.85rem; border-radius:12px; background:var(--bg-sub); border:1px solid var(--border-soft); font-size:0.78rem;" class="space-y-sm">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <div>
+            <strong>Status:</strong> <span id="cloud-diag-status" style="color:var(--emerald); font-weight:800;">Live Synced</span><br/>
+            <span class="mono" style="font-size:0.72rem; color:var(--text-dim);" id="cloud-diag-detail">Queue: 0 pending • Network: Online</span>
+          </div>
+          <button class="btn btn-amber btn-sm" onclick="app.syncNow()">↻ Flush Queue & Sync Now</button>
+        </div>
+        <div id="cloud-error-help" class="hidden" style="padding:0.65rem; border-radius:9px; background:var(--red-bg); color:var(--red); font-size:0.74rem;"></div>
+      </div>
+
+      <div class="grid-3">
+        <div style="grid-column: span 2;">
+          <label class="lbl">Firebase Realtime Database URL *</label>
+          <input type="url" id="cfg-db-url" class="mono" value="https://iec-apprenticeship-study-tool-default-rtdb.firebaseio.com" />
+        </div>
+        <div>
+          <label class="lbl">Room Code *</label>
+          <input type="text" id="cfg-room-code" class="mono" value="IEC-2026-SEM1" />
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <button class="btn btn-emerald" style="flex:1;" onclick="app.saveCloudSettings()">✓ Save & Connect Live Sync</button>
+        <button class="btn btn-ghost" onclick="app.restoreDefaultCloud()">Restore Default Room</button>
+      </div>
+
+      <div style="padding-top:0.75rem; border-top:1px solid var(--border-soft);" class="space-y-sm">
+        <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--amber-dark);">🔗 Shareable Study Group Invite Link</div>
+        <div id="sandbox-warn" class="hidden" style="padding:0.65rem; border-radius:10px; background:var(--amber-bg); border:1px solid rgba(245,158,11,0.45); font-size:0.74rem;">
+          <strong>Note:</strong> You are viewing inside a temporary preview (<code class="mono">blob:</code> or <code class="mono">file:</code>). Once hosted on a public web URL (like Ship.page or GitHub Pages), this link auto-connects your teammates in 1 tap—or you can send them this <code class="mono">index.html</code> file directly since your Firebase room is already built in!
+        </div>
+        <div style="display:flex; gap:0.45rem;">
+          <input type="text" id="share-link-input" readonly class="mono" style="font-size:0.72rem;" />
+          <button class="btn btn-amber btn-sm" onclick="app.copyInviteLink()">Copy Link</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="app.copyCredentials()">📋 Copy Room Credentials (URL + Room Code)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: 1-PAGE PRINTABLE FORMULA & NEC® CHEAT SHEET                  -->
+  <!-- ===================================================================== -->
+  <div id="modal-cheat-sheet" class="hidden modal-backdrop">
+    <div id="cheat-sheet-box" class="modal-card" style="max-width:920px; background:#ffffff; color:#0f172a;">
+      <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; padding-bottom:0.65rem; border-bottom:1px solid #cbd5e1; margin-bottom:0.75rem;">
+        <div>
+          <h3 style="font-size:1rem; font-weight:900;">IEC Year 1: Semester 1 Condensed Formula & NEC® Cheat Sheet</h3>
+          <p style="font-size:0.72rem; color:#475569;">Formatted for 1-page Letter printing or PDF export.</p>
+        </div>
+        <div style="display:flex; gap:0.45rem;">
+          <button class="btn btn-amber btn-sm" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <button class="btn btn-ghost btn-sm" style="background:#e2e8f0; color:#0f172a;" onclick="app.closeCheatSheet()">✕ Close</button>
+        </div>
+      </div>
+
+      <div style="font-size:11px; line-height:1.35;" class="space-y-sm">
+        <div style="display:flex; justify-content:space-between; border-bottom:2px solid #0f172a; padding-bottom:4px; font-weight:900;">
+          <span>IEC YEAR 1 • SEMESTER 1 MASTER REFERENCE (MODULES 101–116)</span>
+          <span class="mono">2026–2027 CURRICULUM • NEC® QUICK GUIDE</span>
+        </div>
+
+        <div class="grid-3" style="gap:0.6rem;">
+          <div style="border:1px solid #64748b; border-radius:8px; padding:0.5rem;">
+            <div style="background:#0f172a; color:#fff; font-weight:800; padding:2px 6px; border-radius:4px; margin-bottom:4px;">1. Ohm's Law & Power Wheel</div>
+            <div class="mono">
+              <strong>E (Volts)</strong> = I×R | P÷I | √(P×R)<br/>
+              <strong>I (Amps)</strong> = E÷R | P÷E | √(P÷R)<br/>
+              <strong>R (Ohms)</strong> = E÷I | E²÷P | P÷I²<br/>
+              <strong>P (Watts)</strong> = E×I | I²×R | E²÷R<br/>
+              <strong>Cost:</strong> (Watts×Hrs×$/kWh) ÷ 1,000<br/>
+              <strong>R_wire:</strong> (K×L)÷cma (Cu=12, Al=19)
+            </div>
+          </div>
+
+          <div style="border:1px solid #64748b; border-radius:8px; padding:0.5rem;">
+            <div style="background:#0f172a; color:#fff; font-weight:800; padding:2px 6px; border-radius:4px; margin-bottom:4px;">2. Conduit Multipliers & Layout</div>
+            <div class="mono">
+              10°: Mult 6.0 | Shrink 1/16"/in<br/>
+              22.5°: Mult 2.6 | Shrink 3/16"/in<br/>
+              30°: Mult 2.0 | Shrink 1/4"/in<br/>
+              45°: Mult 1.414 | Shrink 3/8"/in<br/>
+              60°: Mult 1.15 | Shrink 1/2"/in<br/>
+              <strong>3-4-5:</strong> c²=a²+b² | <strong>Ladder:</strong> 4:1 (~75°)
+            </div>
+          </div>
+
+          <div style="border:1px solid #64748b; border-radius:8px; padding:0.5rem;">
+            <div style="background:#0f172a; color:#fff; font-weight:800; padding:2px 6px; border-radius:4px; margin-bottom:4px;">3. Voltage & Color Codes</div>
+            <div>
+              <strong>120/240V 1Ø 3W:</strong> Blk, Red, Wht<br/>
+              <strong>120/208V 3Ø 4W:</strong> Blk, Red, Blu, Wht<br/>
+              <strong>277/480V 3Ø 4W:</strong> Brn, Org, Yel, Gry<br/>
+              <strong>240/120V High-Leg Delta:</strong> BØ-N = <strong>208V</strong>; mark <strong>ORANGE</strong> (110.15) on center bus (408.10(E)).
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:0.6rem;">
+          <div style="border:1px solid #64748b; border-radius:8px; padding:0.5rem;">
+            <div style="background:#0f172a; color:#fff; font-weight:800; padding:2px 6px; border-radius:4px; margin-bottom:4px;">4. Box Fill (314.16) & Conduit Fill (Ch. 9)</div>
+            <div class="mono">
+              <strong>T.314.16(B):</strong> #14=2.00 | #12=2.25 | #10=2.50 | #8=3.00 | #6=5.00 cu.in.<br/>
+              <strong>Allowances:</strong> Wire=1× | Pigtails=0× | Clamps=1× | Yoke=2× | 1st EGC=1×, Add'l=0.25×.<br/>
+              <strong>T.314.16(A):</strong> 4"×1-1/2" Sq=21.0 | 4"×2-1/8" Sq=30.3 | 4-11/16"×2-1/8" Sq=42.0.<br/>
+              <strong>Ch. 9 T.1 Fill:</strong> 1 Wire=53% | 2 Wires=31% | >2 Wires=40% | Nipple (≤24")=60% (Round up ≥0.8).
+            </div>
+          </div>
+
+          <div style="border:1px solid #64748b; border-radius:8px; padding:0.5rem;">
+            <div style="background:#0f172a; color:#fff; font-weight:800; padding:2px 6px; border-radius:4px; margin-bottom:4px;">5. Key Semester 1 NEC® Rules</div>
+            <div>
+              <strong>200.7(C):</strong> Re-identified white in cable = supply to switch only.<br/>
+              <strong>240.4(D):</strong> Max OCPD: #14 Cu=15A, #12 Cu=20A, #10 Cu=30A.<br/>
+              <strong>250.20(B):</strong> Ground 50–1000V AC systems (≤150V to ground).<br/>
+              <strong>Support (.30):</strong> RMC/IMC/EMT = 3' box, 10' max | FMC = 12" box, 4-1/2' max.<br/>
+              <strong>406.3(D) / 410:</strong> IG = Orange Δ | Tub zone = 3'×8' | Whip = 18"–6'.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast">Notification</div>
+
+  <script>
+    const DEFAULT_FIREBASE_URL = 'https://iec-apprenticeship-study-tool-default-rtdb.firebaseio.com';
+    const DEFAULT_ROOM_CODE = 'IEC-2026-SEM1';
+    const STORE_KEY = 'iec_sem1_profiles_v5';
+    const CLOUD_KEY = 'iec_sem1_cloud_v5';
+    const QUEUE_KEY = 'iec_sem1_queue_v5';
+    const ADMIN_KEY = 'iec_sem1_admin_pass_v5';
+
+    const MODULES = [
+      { id: 101, label: '101: Orientation & Basics' },
+      { id: 102, label: '102: Safety, Meters & Math' },
+      { id: 103, label: '103: Tools & Fasteners' },
+      { id: 104, label: "104: Theory & Ohm's Law" },
+      { id: 105, label: '105: NEC Navigation' },
+      { id: 106, label: '106: Conduits & Raceways' },
+      { id: 107, label: '107: Conductors & Ampacity' },
+      { id: 108, label: '108: Cables & Cords' },
+      { id: 110, label: '110: Conduit Bending' },
+      { id: 111, label: '111: Bending & Power Tools' },
+      { id: 112, label: '112: Boxes & Enclosures' },
+      { id: 113, label: '113: Receptacles & OCPD' },
+      { id: 114, label: '114: Switches & Control' },
+      { id: 115, label: '115: Lighting & Luminaires' },
+      { id: 116, label: '116: Printreading & Specs' }
+    ];
+
+    const QUESTIONS = [
+      // Module 101
+      { id: 'Q101-01', module: 101, prompt: 'Under the IEC merit shop philosophy established in 1957, apprentice advancement and compensation are based primarily on which factors?', options: ['Union seniority rotation', 'Ability, experience, job performance, and work ethic', 'Federal wage brackets only', 'Years employed regardless of skill'], correct: 1, explanation: 'IEC was founded in 1957 as a merit shop trade association where contractors reward workers based on ability, experience, performance, and work ethic.', citation: 'IEC Module 101.2 Merit Shop Philosophy (p. 101-2)' },
+      { id: 'Q101-02', module: 101, prompt: 'What does the IEC P.R.I.D.E. acronym stand for, and which organization recognizes IEC apprenticeship training for college credit?', options: ['Promoting Responsible Independent Dedicated Electricians; American Council on Education (ACE)', 'Professional Residential Industrial Design Engineers; IEEE', 'Practical Regulations In Domestic Electrification; OSHA', 'Preventing Risk In Distribution Equipment; NFPA'], correct: 0, explanation: 'P.R.I.D.E. stands for Promoting Responsible Independent Dedicated Electricians, and IEC National maintains an articulation agreement with ACE for college credits.', citation: 'IEC Module 101.2 (p. 101-3)' },
+      { id: 'Q101-03', module: 101, prompt: 'In the water-piping analogy for electricity, which parameter corresponds to water pressure or pushing force?', options: ['Ampacity / Current (I)', 'Resistance (R)', 'Voltage / Electromotive Force (E or V)', 'Wattage (P)'], correct: 2, explanation: 'Voltage (E or V) is electrical pushing pressure; Ampacity (I) is flow volume; Resistance (R) is pipe friction; Wattage (P) is actual work performed.', citation: 'IEC Module 101.6 Core Electrical Principles' },
+      { id: 'Q101-04', module: 101, prompt: 'What are standard nominal voltages for residential premises wiring versus commercial/industrial three-phase Wye systems?', options: ['Residential: 120/240V 1Ø; Commercial Wye: 120/208V 3Ø and 277/480V 3Ø', 'Residential: 277/480V 1Ø; Commercial: 120/240V 3Ø', 'Residential: 24/48V DC; Commercial: 600V 1Ø', 'Residential: 120/208V 1Ø; Commercial: 120/240V 3Ø'], correct: 0, explanation: 'Dwellings use 120/240V single-phase, while commercial/industrial facilities use 120/208V and 277/480V three-phase Wye distribution.', citation: 'IEC Module 101.6 Common System Voltages (p. 101-7)' },
+
+      // Module 102
+      { id: 'Q102-01', module: 102, prompt: 'An extension ladder reaches a roof landing 24 feet high. Applying the 4-to-1 ladder setup rule (~75° angle), how far from the wall must the base be placed?', options: ['4 feet', '6 feet', '8 feet', '12 feet'], correct: 1, explanation: 'Step 1: 4-to-1 ratio = 1 ft horizontal setback per 4 ft vertical rise.\nStep 2: 24 ft ÷ 4 = 6 feet from the wall (plus 3 ft rail extension above landing).', citation: 'IEC Module 102.1 Ladder Safety (p. 102-5)' },
+      { id: 'Q102-02', module: 102, prompt: 'Which Digital Multimeter (DMM) overvoltage category rating is required when testing directly at utility service entrances and meter sockets?', options: ['CAT I', 'CAT II', 'CAT III', 'CAT IV'], correct: 3, explanation: 'CAT IV is rated for high-energy utility service entrances, meter sockets, and outside overhead/underground service drops.', citation: 'IEC Module 102.2 Electrical Test Instruments (p. 102-10)' },
+      { id: 'Q102-03', module: 102, prompt: 'What is the mandatory three-step "Live-Dead-Live" verification sequence before touching de-energized conductors?', options: ['Turn off breaker, strip wire, install device', 'Test meter on known LIVE source → test target circuit for DEAD (0V) → re-verify meter on known LIVE source', 'Measure ohms, then amps, then volts', 'Check continuity only'], correct: 1, explanation: 'Live-Dead-Live proves your meter did not fail mid-test by verifying it on a known live source both before and after testing the target circuit for 0V.', citation: 'IEC Module 102.2 Live-Dead-Live Protocol' },
+      { id: 'Q102-04', module: 102, prompt: 'Using the Pythagorean 3-4-5 rule with a multiplier of 7 (Side A = 21 ft, Side B = 28 ft), what must the diagonal hypotenuse C measure?', options: ['32 feet', '35 feet', '42 feet', '49 feet'], correct: 1, explanation: '3×7 = 21 ft, 4×7 = 28 ft, 5×7 = 35 ft. Verify: √(21² + 28²) = √(441 + 784) = √1225 = 35 ft.', citation: 'IEC Module 102.3 Pythagorean Theorem (p. 102-18)' },
+      { id: 'Q102-05', module: 102, prompt: 'A 240V water heater draws 18A for 12 hours at $0.13/kWh. What is the total electricity cost?', options: ['$4.32', '$6.74', '$8.40', '$11.23'], correct: 1, explanation: 'Step 1: Watts = 240V × 18A = 4,320 W.\nStep 2: Cost = (4,320 × 12 × 0.13) ÷ 1,000 = $6.74.', citation: 'IEC Module 102.4 Electricity Cost (p. 102-26)' },
+      { id: 'Q102-06', module: 102, prompt: 'On a 240/120V 3Ø, 4-wire high-leg delta system, what is Phase B-to-neutral voltage and its mandatory NEC® 110.15 identification?', options: ['120V; white insulation', '208V; permanent ORANGE finish/tag and placed on center B busbar', '277V; yellow tape', '240V; blue tape'], correct: 1, explanation: 'Phase B measures 208V to neutral. NEC 110.15 requires ORANGE marking and NEC 408.10(E) requires placement on the center busbar.', citation: 'NEC 110.15, 408.10(E) & Module 102 (p. 102-29)' },
+      { id: 'Q102-07', module: 102, prompt: 'Subtract the mixed fraction 1-11/32 inches from 5-1/4 inches:', options: ['3-13/32 inches', '3-29/32 inches', '4-3/32 inches', '3-21/32 inches'], correct: 1, explanation: '5-1/4 = 168/32; 1-11/32 = 43/32. (168 − 43)/32 = 125/32 = 3-29/32 inches.', citation: 'IEC Module 102.3 Fraction Arithmetic (p. 102-16)' },
+
+      // Module 103
+      { id: 'Q103-01', module: 103, prompt: 'When pulling on an adjustable wrench, in which direction should force be applied?', options: ['Pull toward the movable jaw so force bears on the stronger fixed jaw', 'Pull toward the fixed jaw onto the worm screw', 'Push away with an open palm', 'Use a cheater pipe extension'], correct: 0, explanation: 'Pulling toward the movable jaw places primary turning force onto the solid fixed jaw rather than the movable jaw and worm gear.', citation: 'IEC Module 103.1 Adjustable Wrenches (p. 103-7)' },
+      { id: 'Q103-02', module: 103, prompt: 'How are SAE Grade 5 and Grade 8 hex bolts distinguished by head markings?', options: ['Grade 5 has 0 lines; Grade 8 has 2 lines', 'Grade 5 has 3 radial lines; Grade 8 has 5 (or 6) radial lines', 'Grade 5 is stamped AL; Grade 8 is stamped CU', 'Grade 5 is slotted; Grade 8 is Phillips'], correct: 1, explanation: 'Grade 2 has no lines, Grade 5 has 3 radial tick marks, and high-strength Grade 8 has 5 (or 6) radial tick marks.', citation: 'IEC Module 103.3 SAE Bolt Grades (p. 103-38)' },
+      { id: 'Q103-03', module: 103, prompt: 'What is a critical safety warning regarding plastic-dipped handles on standard lineman pliers and wrenches?', options: ['Rated for 1,000V live work', 'They provide comfort grip only and are NOT electrical shock insulation', 'They are fireproof', 'Safe for hammering locknuts'], correct: 1, explanation: 'Standard plastic-dipped grips are for comfort only; only specifically tested 1,000V VDE/ASTM F1505 insulated tools provide dielectric protection.', citation: 'IEC Module 103.1 Pliers Safety (p. 103-8)' },
+      { id: 'Q103-04', module: 103, prompt: 'Why does a Phillips screw recess have slightly rounded internal corners?', options: ['To intentionally "cam out" (slip) under excess torque before stripping threads or snapping screws', 'To fit slotted screwdrivers', 'To make it tamper-proof', 'To prevent rust'], correct: 0, explanation: 'Phillips drives were engineered with rounded internal corners so mechanical drivers cam out when torque limits are reached.', citation: 'IEC Module 103.1 Screw Drives (p. 103-36)' },
+
+      // Module 104
+      { id: 'Q104-01', module: 104, prompt: 'Which electrons in a copper atom move easily from atom to atom when electromotive force is applied?', options: ['Protons in the nucleus', 'Free electrons in the outermost valence orbital shell', 'Bound inner-shell electrons', 'Neutrons'], correct: 1, explanation: 'Valence electrons in the outermost orbital shell are loosely held and drift as free electrons under applied voltage.', citation: 'IEC Module 104.1 Electron Theory (p. 104-2)' },
+      { id: 'Q104-02', module: 104, prompt: 'Using R = (K × L) ÷ cma, what happens to wire resistance if conductor length doubles while area and temperature remain constant?', options: ['Cut in half', 'Doubles (directly proportional to length)', 'Quadruples', 'Unchanged'], correct: 1, explanation: 'Resistance is directly proportional to conductor length (L) and temperature, and inversely proportional to circular mil area (cma).', citation: 'IEC Module 104.2 Conductor Resistance (p. 104-10)' },
+      { id: 'Q104-03', module: 104, prompt: 'A lamp is rated 25W at 12 VDC. If supply voltage rises to 13 VDC, what must you calculate FIRST?', options: ['The fixed operating resistance R = E_rated² ÷ P_rated (5.76 Ω)', 'Utility kWh cost', 'Conduit fill', 'Inductive reactance'], correct: 0, explanation: 'Always compute fixed resistance first: R = 12² ÷ 25 = 5.76 Ω. Then actual power at 13V = 13² ÷ 5.76 = 29.34 W.', citation: 'IEC Module 104.4 Fixed Resistance (p. 104-19)' },
+      { id: 'Q104-04', module: 104, prompt: 'Which Ohm’s Law Wheel formula solves for current (I) using only Power (P) and Resistance (R)?', options: ['I = P × R', 'I = √(P ÷ R)', 'I = P² ÷ R', 'I = R ÷ P'], correct: 1, explanation: 'From P = I²R, solving for I yields I = √(P ÷ R).', citation: 'IEC Module 104.4 Ohm’s Law Wheel (p. 104-18)' },
+      { id: 'Q104-05', module: 104, prompt: 'A 240V water heater element has a fixed resistance of 25 Ω. Find current (I) and power (P):', options: ['4.8 A and 1,152 W', '9.6 A and 2,304 W', '10.4 A and 2,496 W', '12.0 A and 2,880 W'], correct: 1, explanation: 'I = E ÷ R = 240 ÷ 25 = 9.6 A. Power P = E × I = 240 × 9.6 = 2,304 W.', citation: 'IEC Module 104.4 Ohm’s Law Calculations' },
+
+      // Module 105
+      { id: 'Q105-01', module: 105, prompt: 'When was the NEC® first published, who became its sponsor in 1911, and how often is it revised?', options: ['1897; sponsored by NFPA in 1911; revised every 3 years', '1957; sponsored by OSHA; revised every 5 years', '1911; UL; revised annually', '1970; IEEE; revised every 10 years'], correct: 0, explanation: 'First published in 1897, sponsored by NFPA since 1911, and updated on a 3-year consensus revision cycle.', citation: 'IEC Module 105.1 NEC History (p. 105-2)' },
+      { id: 'Q105-02', module: 105, prompt: 'What are the only two actions a Code-Making Panel (CMP) can take on a Public Input (PI)?', options: ['Table it or send to OSHA', 'Accept as a First Revision (FR) or reject as a Resolve with a public statement', 'Issue a variance', 'Send to city council'], correct: 1, explanation: 'CMPs either accept a Public Input as a First Revision (FR) or reject it as a Resolve, recording a written statement on nfpa.org.', citation: 'IEC Module 105.1 Revision Cycle (p. 105-4)' },
+      { id: 'Q105-03', module: 105, prompt: 'How are multi-word terms like "damp location" indexed in NEC® Article 100, and how do "shall" and "may" differ?', options: ['By first word; shall=optional', 'By primary root word ("location, damp"); "shall" is mandatory while "may" is permissive', 'Chronologically', 'By chapter number'], correct: 1, explanation: 'Article 100 indexes by primary noun ("location, damp"). Per NEC 90.5, "shall" denotes mandatory rules and "may" denotes permissive options.', citation: 'NEC 90.5, Art. 100 & Module 105.2 (p. 105-6)' },
+
+      // Module 106
+      { id: 'Q106-01', module: 106, prompt: 'Under NEC® 344.30 and 342.30, RMC and IMC must be fastened within what distance of each box and supported at what maximum interval?', options: ['12 in.; every 4.5 ft', 'Within 3 feet of every box/termination; supported at intervals not exceeding 10 feet', '6 ft; every 15 ft', '3 ft; every 20 ft'], correct: 1, explanation: 'RMC (344.30), IMC (342.30), and EMT (358.30) must be fastened within 3 ft of terminations and supported at least every 10 ft.', citation: 'NEC 342.30, 344.30 & Module 106.2 (p. 106-10)' },
+      { id: 'Q106-02', module: 106, prompt: 'Per NEC® Chapter 9, Table 1, what is the maximum percentage conduit fill for 1 wire, 2 wires, and over 2 wires (>24" run)?', options: ['1 wire = 53%, 2 wires = 31%, Over 2 wires = 40%', '1 wire = 40%, 2 wires = 53%, Over 2 wires = 60%', '1 wire = 60%, 2 wires = 40%, Over 2 wires = 31%', '50% for all counts'], correct: 0, explanation: 'Chapter 9 Table 1 sets maximum fill at 53% (1 wire), 31% (2 wires), and 40% (3+ wires); 60% is only for short nipples ≤24".', citation: 'NEC Ch. 9 Table 1 & Module 106.3 (p. 106-11)' },
+      { id: 'Q106-03', module: 106, prompt: '2" EMT 40% fill area is 1.342 sq in and #10 THHN area is 0.0211 sq in. Applying Chapter 9 Note 7, how many #10 THHN wires fit?', options: ['63 conductors (1.342 ÷ 0.0211 = 63.60, below 0.8 round-up threshold)', '64 conductors', '55 conductors', '70 conductors'], correct: 0, explanation: '1.342 ÷ 0.0211 = 63.60. Under Chapter 9 Note 7, round up ONLY when the decimal is 0.8 or greater; 0.60 rounds down to 63.', citation: 'NEC Ch. 9 Note 7 & Module 106.3 (p. 106-12)' },
+      { id: 'Q106-04', module: 106, prompt: 'Under OSHA Lockout/Tagout (LOTO) rules, who may remove a personal safety lock from a multi-lock hasp?', options: ['Any apprentice', 'Only the specific individual worker who applied that lock', 'The general contractor at 5 PM', 'Building security'], correct: 1, explanation: 'Only the employee who placed the lock may remove it, and the last person removing their lock verifies all personnel are clear.', citation: 'IEC Module 106 Safety: Lockout Procedures (p. 106-14)' },
+
+      // Module 107
+      { id: 'Q107-01', module: 107, prompt: 'What do the conductor insulation markings "VW-1" and "CT" signify?', options: ['VW-1 = wet location; CT = copper-tinned', 'VW-1 = flame-retardant vertical wire rating; CT = approved for Cable Tray installation', 'VW-1 = 1,000V; CT = cold temperature', 'VW-1 = vinyl wrap; CT = current transformer'], correct: 1, explanation: 'VW-1 indicates the insulation passed the vertical wire flame test; CT indicates listing for Cable Tray use.', citation: 'IEC Module 107.1 Insulation Markings (p. 107-2)' },
+      { id: 'Q107-02', module: 107, prompt: 'Per NEC® 250.119 and 240.4(D), how is an insulated Equipment Grounding Conductor identified, and what is the max OCPD for #12 Cu?', options: ['White/gray; 30A', 'Continuous green or green with yellow stripe(s); 20 amperes maximum for #12 Cu', 'Orange; 25A', 'Blue; 15A'], correct: 1, explanation: 'NEC 250.119 requires green or green/yellow identification for EGCs; NEC 240.4(D) limits #12 Cu branch circuits to 20A.', citation: 'NEC 250.119, 240.4(D) & Module 107' },
+      { id: 'Q107-03', module: 107, prompt: 'Why is voltage drop also called "watt loss" (P = I²R), and what is the IEC ergonomic guideline for maximum pushing force?', options: ['Current through wire resistance produces wasted heat (I²R); limit pushing force to <50 lbs', 'Creates magnetic fields; 150 lbs', 'Improves power factor; 100 lbs', 'Applies only to fiber optics'], correct: 0, explanation: 'Conductor resistance dissipates P = I²R as unusable heat; IEC ergonomic guidelines recommend keeping manual pushing force under 50 pounds.', citation: 'IEC Module 107.5 & Safety (p. 107-10)' },
+
+      // Module 108
+      { id: 'Q108-01', module: 108, prompt: 'How do cable assemblies (NM-B, MC) differ from flexible cords (SOOW, SJTW)?', options: ['Cable assemblies are for portable tools; flexible cords are buried', 'Cable assemblies are built for permanent fixed building wiring; flexible cords use fine stranding for portable tools/appliances and cannot replace fixed wiring (NEC 400.12)', 'Flexible cords use solid wire', 'No code distinction'], correct: 1, explanation: 'Cable assemblies are permanent building wiring methods, whereas flexible cords are finely stranded for movement on portable equipment.', citation: 'NEC 400.12 & Module 108.1 (p. 108-2)' },
+      { id: 'Q108-02', module: 108, prompt: 'How often should GFCIs be tested with their TEST button, and what is required for a damaged extension cord?', options: ['Every 5 years; wrap with friction tape', 'Tested monthly; immediately tag out and remove damaged cords from service', 'Only after storms; splice with wire nuts', 'Never press test'], correct: 1, explanation: 'GFCIs should be tested monthly via the TEST button, and damaged flexible cords must be removed from service immediately.', citation: 'IEC Module 108.3 & Safety' },
+
+      // Module 110
+      { id: 'Q110-01', module: 110, prompt: 'Why must an apprentice intentionally overbend EMT slightly past the target angle on a hand bender?', options: ['To thin the steel wall', 'To compensate for mechanical "springback" when handle pressure is released', 'To eliminate deduct', 'Markings are in radians'], correct: 1, explanation: 'Conduit relaxes slightly when bending pressure is released ("springback"); slight overbending ensures the finished angle matches the target.', citation: 'IEC Module 110.3 Bender Operation' },
+      { id: 'Q110-02', module: 110, prompt: 'Find the center-to-center mark spacing for a 10-inch offset using 45° bends (multiplier = 1.4 or 1.414):', options: ['10.0 inches', '14.0 inches (or 14.14 inches)', '20.0 inches', '26.0 inches'], correct: 1, explanation: 'Center-to-Center = Obstruction Height × Multiplier = 10" × 1.4 = 14.0" (or 14.14").', citation: 'IEC Module 110.3 Offset Multipliers (p. 110-10)' },
+      { id: 'Q110-03', module: 110, prompt: 'NEC® Table 300.5(A) requires 24" minimum cover under commercial parking lots. How deep must a trench be for 3-1/2" PVC (4" OD)?', options: ['20 inches', '24 inches', '28 inches (24" cover + 4" pipe OD)', '32 inches'], correct: 2, explanation: 'Per Table 300.5(A) Note 1, cover is measured from the TOP of the conduit to grade: 24" cover + 4" pipe OD = 28" trench depth.', citation: 'NEC Table 300.5(A) Note 1 & Module 110.1' },
+
+      // Module 111
+      { id: 'Q111-01', module: 111, prompt: 'Which heating methods are approved for softening PVC conduit before bending, and why are open torches prohibited?', options: ['Oxy-acetylene torch', 'Electric PVC hotboxes, heating blankets, or hot-air guns; open flames scorch PVC and release toxic hydrogen chloride gas', 'Boiling water only', 'Canvas friction'], correct: 1, explanation: 'Approved electric heaters warm PVC evenly without charring the wall or releasing toxic fumes.', citation: 'IEC Module 111 PVC Heating' },
+      { id: 'Q111-02', module: 111, prompt: 'What is required when covering a floor opening on a jobsite per Module 111 safety rules?', options: ['Loose plywood is fine', 'Cover must support expected loads, be secured against accidental displacement, and be marked "HOLE" or "COVER"', 'Yellow caution tape only', 'Cover only holes wider than 6 ft'], correct: 1, explanation: 'Unsecured, unmarked plywood can be mistaken for stacked material and lifted by workers; covers must be load-rated, secured, and labeled.', citation: 'IEC Module 111 Safety: Floor Openings (p. 111-8)' },
+
+      // Module 112
+      { id: 'Q112-01', module: 112, prompt: 'What are the break-off metal tabs at the ends of a device yoke called, and what is their purpose?', options: ['Bonding jumpers', 'Plaster ears (mounting ears); they rest against finished drywall to align the device flush', 'Knockout seals', 'Heat sinks'], correct: 1, explanation: 'Plaster ears rest on the finished wall surface to keep switches and receptacles flush when boxes are slightly recessed.', citation: 'IEC Module 112 & 113.1 Device Yoke' },
+      { id: 'Q112-02', module: 112, prompt: 'A 4"×1-1/2" square box (21.0 cu.in.) has a 1-1/2" extension ring (21.0 cu.in.) attached. What is total box volume and ground screw thread size?', options: ['42.0 cubic inches; 10-32 ground screw', '21.0 cu.in.; 6-32 screw', '30.3 cu.in.; 8-32 screw', '42.0 cu.in.; 1/4-20 screw'], correct: 0, explanation: '21.0 + 21.0 = 42.0 cubic inches. Metallic box ground holes are tapped 10-32 (6-32 is for device yokes; 8-32 is for covers).', citation: 'NEC Table 314.16(A) & Module 112.2 (p. 112-4)' },
+      { id: 'Q112-03', module: 112, prompt: 'Which NEC® sections govern outlet/junction box fill vs. pull boxes (#4 AWG and larger) vs. cabinets/cutout boxes?', options: ['Junction boxes = 314.16; Pull boxes (#4 AWG+) = 314.28; Cabinets/cutout boxes = Article 312', 'Pull boxes = 314.16; Cabinets = 410', 'Junction boxes can be buried in drywall', 'All use 314.16'], correct: 0, explanation: 'NEC 314.16 governs box volume fill, NEC 314.28 governs pull/junction boxes for #4 AWG and larger, and Article 312 governs cabinets/cutout boxes.', citation: 'NEC Articles 312 & 314; Module 112.1 (p. 112-2)' },
+
+      // Module 113
+      { id: 'Q113-01', module: 113, prompt: 'Under NEC® 250.20(B)(1), AC systems of 50V to 1000V must be grounded where maximum voltage to ground does not exceed:', options: ['50V', '120V', '150V', '277V'], correct: 2, explanation: 'NEC 250.20(B)(1) requires grounding of 50V–1000V AC systems where voltage to ground does not exceed 150V.', citation: 'NEC 250.20(B)(1) & Module 113' },
+      { id: 'Q113-02', module: 113, prompt: 'Decode the NEMA designation "L7-20P":', options: ['Locking, 125V, 15A, Receptacle', 'Locking, 277V (2-pole, 3-wire grounding), 20 Amperes, Plug', 'Straight-blade, 250V, 20A, Connector', 'Locking, 480V, 30A, Plug'], correct: 1, explanation: 'L = Locking; 7 = 277V 2-pole 3-wire grounding; 20 = 20 Amperes; P = Plug.', citation: 'IEC Module 113.1 NEMA Charts (p. 113-7)' },
+      { id: 'Q113-03', module: 113, prompt: 'On a properly wired 120V duplex receptacle, what voltage reads between Neutral (silver) and Ground (green) vs. Hot (brass) and Neutral?', options: ['N-G = 120V; H-N = 0V', 'N-G = 0V; H-N = 120V', 'N-G = 240V; H-N = 120V', 'Both read 60V'], correct: 1, explanation: 'Because neutral and EGC are bonded at the service disconnect, N-to-G reads 0V and Hot-to-Neutral reads 120V.', citation: 'IEC Module 113.1 Receptacle Testing' },
+      { id: 'Q113-04', module: 113, prompt: 'How are Isolated Ground (IG) and Hospital Grade receptacles identified on their face per NEC® 406.3(D)?', options: ['IG = Orange triangle; Hospital Grade = Green dot', 'IG = Blue square; Hospital Grade = Red star', 'Both are plain yellow', 'Hospital Grade = Orange triangle'], correct: 0, explanation: 'NEC 406.3(D) requires an orange triangle on Isolated Ground receptacles; Hospital Grade devices carry a green dot.', citation: 'NEC 406.3(D) & Module 113.1 (p. 113-10)' },
+
+      // Module 114
+      { id: 'Q114-01', module: 114, prompt: 'Under NEC® 200.7(C), how may a white conductor inside a cable assembly be used in a single-pole switch loop?', options: ['Permanently re-identified (black/red/blue tape) at terminations and used ONLY as the ungrounded supply to the switch—never as the return switched leg', 'Left white and used as switched leg to light', 'Marked with green tape for ground', 'Prohibited everywhere'], correct: 0, explanation: 'NEC 200.7(C) permits permanent re-identification of a white conductor in a cable ONLY as the ungrounded supply conductor to a switch.', citation: 'NEC 200.7(C) & Module 114.2 (p. 114-WB7)' },
+      { id: 'Q114-02', module: 114, prompt: 'Controlling a corridor light from five independent entrances requires what exact switch combination?', options: ['Five 3-way switches', 'Two 3-way switches (at ends) and three 4-way switches (5 − 2 = 3)', 'One single-pole and four 4-way switches', 'Five DPDT switches'], correct: 1, explanation: 'Multi-location switching uses two 3-way switches at the ends and (Locations − 2) 4-way switches in between: 5 − 2 = 3 four-way switches.', citation: 'IEC Module 114.1 Multi-Location Switching (p. 114-7)' },
+      { id: 'Q114-03', module: 114, prompt: 'How many current-carrying screw terminals are on a DPST switch versus a true DPDT switch?', options: ['DPST = 4 terminals (breaks both hots on 240V); DPDT = 6 terminals', 'DPST = 2; DPDT = 4', 'DPST = 6; DPDT = 3', 'Both have 3 terminals'], correct: 0, explanation: 'DPST (Double-Pole Single-Throw) has 4 terminals; true DPDT (Double-Pole Double-Throw) has 6 terminals.', citation: 'IEC Module 114.1 Switch Terminals (p. 114-4)' },
+      { id: 'Q114-04', module: 114, prompt: 'What voltage reads across the two terminals of a 120V single-pole switch when CLOSED (ON) vs. OPEN (OFF)?', options: ['CLOSED = 120V; OPEN = 0V', 'CLOSED = 0V (same potential); OPEN = 120V (source potential across open contacts)', 'Both read 60V', 'Both read 0V'], correct: 1, explanation: 'A closed switch has ~0 Ω so 0V drops across it; an open switch shows full 120V line-to-neutral potential across its open terminals.', citation: 'IEC Module 114.3 Switch Voltage Testing (p. 114-12)' },
+      { id: 'Q114-05', module: 114, prompt: 'Magnetic fluorescent ballasts manufactured through what cutoff year—or lacking a "No PCBs" label—must be disposed of as hazardous PCB waste?', options: ['1965', '1979', '1992', '2003'], correct: 1, explanation: 'Magnetic ballasts manufactured through 1979 (or lacking a "No PCBs" label) are regulated as PCB hazardous waste under EPA 40 CFR 761.', citation: 'IEC Module 114 Safety: Ballast Disposal (p. 114-14)' },
+
+      // Module 115
+      { id: 'Q115-01', module: 115, prompt: 'Which 2007 federal law established efficacy standards that phased out traditional general-service incandescent bulbs?', options: ['Energy Independence and Security Act (EISA) of 2007', 'OSHA Act of 1970', 'NEMA Act of 1957', 'Rural Electrification Act'], correct: 0, explanation: 'EISA 2007 mandated higher lumens-per-watt efficacy standards that phased out traditional incandescent lamps.', citation: 'IEC Module 115 Reading (p. 115-WB1)' },
+      { id: 'Q115-02', module: 115, prompt: 'Under NEC® Article 410, what is required for lay-in ceiling luminaires (410.36(B)) and tree-mounted luminaires (410.36(G))?', options: ['Lay-in luminaires must be mechanically fastened to grid framing (bolts, screws, rivets, or listed clips); outdoor luminaires shall NOT be supported by trees', 'Lay-ins rest by gravity; trees allowed up to 150W', 'Listed clips optional', 'Trees allowed with UF cable'], correct: 0, explanation: 'NEC 410.36(B) mandates mechanical attachment of lay-in luminaires to ceiling framing, and 410.36(G) prohibits using trees to support luminaires.', citation: 'NEC 410.36(B), 410.36(G) & Module 115' },
+      { id: 'Q115-03', module: 115, prompt: 'Three 1\'×4\' luminaires each have two 34W lamps on a 120V circuit. Find total current (I = P ÷ E) and why 130V lamps are used on 120V circuits:', options: ['1.70 A (204W ÷ 120V); 130V lamps run cooler at 120V to extend lamp life in high ceilings', '0.85 A; 130V lamps are twice as bright', '2.55 A; required by NEC 410', '3.40 A; eliminates switches'], correct: 0, explanation: '3 fixtures × 2 lamps × 34W = 204W. I = 204W ÷ 120V = 1.70 A. Running 130V lamps at 120V reduces filament heat and extends service life.', citation: 'IEC Module 115 Load Math (p. 115-WB6)' },
+      { id: 'Q115-04', module: 115, prompt: 'Per NEC® 410.117(C), what are the minimum and maximum lengths for recessed luminaire tap whips from an outlet box at least 1 ft away?', options: ['Not less than 18 inches and not more than 6 feet', '6 inches to 25 feet', '3 feet to 46 feet', 'No limit'], correct: 0, explanation: 'NEC 410.117(C) restricts recessed fixture tap whips to 18 inches minimum and 6 feet maximum from an outlet box ≥1 ft away.', citation: 'NEC 410.117(C) & Module 115.3' },
+      { id: 'Q115-05', module: 115, prompt: 'What fall-protection rule applies when operating a boom aerial lift per Module 115 Safety?', options: ['Tie off to an adjacent steel beam', 'Wear a fall-arrest harness attached ONLY to the lift platform anchor point—never tie off to adjacent poles or structures', 'Harness not needed when boom is lowered', 'Stand on mid-rail'], correct: 1, explanation: 'Workers must always tie off to the lift basket’s engineered anchor point (even when driving with the boom lowered) and never to adjacent structures.', citation: 'IEC Module 115 Safety: Aerial Lifts (p. 115-36)' },
+
+      // Module 116
+      { id: 'Q116-01', module: 116, prompt: 'Which blueprint shows property boundaries, grading, drainage, and utilities, versus the written document defining material quality and workmanship?', options: ['Civil/Site Plan shows boundaries, grading & utilities; Project Specifications ("specs") define material quality and workmanship', 'Elevation Plan shows boundaries; Schedules define workmanship', 'Section Plan shows parking; Floor Plan defines testing', 'Detail Drawing shows utilities'], correct: 0, explanation: 'Civil plans show exterior site layout/utilities; Project Specifications are the written companion documents defining materials and workmanship.', citation: 'IEC Module 116.1 & 116.3 (p. 116-4)' },
+      { id: 'Q116-02', module: 116, prompt: 'Distinguish Floor Plan, Elevation Plan, Section Plan, and Detail Drawings:', options: ['Floor = horizontal cut; Elevation = exterior faces/heights; Section = vertical cut revealing internal framing; Detail = enlarged view of complex joints', 'Elevation = underground footings; Section = paint colors', 'Floor = roof slope; Detail = zoning map', 'All are identical'], correct: 0, explanation: 'Floor plans show horizontal room layouts, Elevations show exterior facades, Sections show vertical internal cuts, and Details enlarge complex assemblies.', citation: 'IEC Module 116.1 Blueprint Types (p. 116-4)' },
+      { id: 'Q116-03', module: 116, prompt: 'What systems are shown on MEP Plans, and why must electricians coordinate with carpenters, plumbers, and HVAC installers?', options: ['Mechanical, Electrical & Plumbing; prevents clashes in walls/ceilings, protects structural framing, and aligns HVAC power/controls', 'Masonry, Excavation & Paving', 'Municipal Energy Permits', 'Main Electrical Panels only'], correct: 0, explanation: 'MEP (Mechanical, Electrical, Plumbing) coordination avoids spatial conflicts in shared walls/ceilings and protects structural members.', citation: 'IEC Module 116.1 & 116.3 (p. 116-8)' },
+      { id: 'Q116-04', module: 116, prompt: 'Per Module 116 Battery Safety: (1) What fluid tops off wet cells, (2) what color is positive (+), and (3) where does the final jumper cable clamp connect?', options: ['1) Distilled water; 2) Red positive; 3) Unpainted grounded metal on engine/frame AWAY from dead battery to prevent hydrogen gas explosion', '1) Tap water; 2) Black; 3) Negative post of dead battery', '1) Sulfuric acid; 2) Green; 3) Touch clamps together', '1) Saltwater; 2) White; 3) Radiator cap'], correct: 0, explanation: 'Use only distilled water, verify RED positive (+), and make the final jumper ground connection on the frame/engine away from explosive hydrogen gas.', citation: 'IEC Module 116 Safety: Battery Safety (p. 116-10)' }
+    ];
+
+    const NEC_SPEED_ITEMS = [
+      { topic: 'Article 680 • Swimming Pools', prompt: 'Swimming pool electric water heaters shall have heating elements not exceeding 48 amperes.', hint: "Index: 'Swimming Pools, Fountains, and Similar Installations' → 'Water heaters'", options: ['NEC 680.10(A)(1)', 'NEC 422.11(E)', 'NEC 210.23(A)', 'NEC 680.26(B)'], correct: 0, detail: 'NEC 680.10(A)(1) limits pool electric water heater elements to 48A.' },
+      { topic: 'Article 110 • High-Leg Identification', prompt: 'On a 4-wire delta system with one phase midpoint grounded, the higher voltage-to-ground conductor (208V) must be marked ORANGE.', hint: "Index: 'High-leg' or 'Orange conductor' → 'Identification'", options: ['NEC 110.15', 'NEC 200.6(A)', 'NEC 250.119', 'NEC 310.6'], correct: 0, detail: 'NEC 110.15 mandates orange identification for the high-leg conductor.' },
+      { topic: 'Article 200 • White Conductor in Switch Loop', prompt: 'A white conductor in a cable assembly may be permanently re-identified as an ungrounded supply to a switch, but NOT as the return conductor to the load.', hint: "Index: 'Grounded conductors' → 'Identification' → 'Re-identification'", options: ['NEC 200.7(C)', 'NEC 250.119(A)', 'NEC 334.80', 'NEC 404.9(B)'], correct: 0, detail: 'NEC 200.7(C) governs re-identification of white conductors in switch loops.' },
+      { topic: 'Article 344 • RMC Support Spacing', prompt: 'Rigid Metal Conduit (RMC) must be fastened within 3 feet of each box/termination and supported at intervals not exceeding 10 feet.', hint: "Index: 'Rigid metal conduit (RMC)' → 'Securing and supporting' (.30)", options: ['NEC 344.30', 'NEC 358.30', 'NEC 348.30', 'NEC 300.11(A)'], correct: 0, detail: 'NEC 344.30 specifies 3 ft fastening and 10 ft support intervals for RMC.' },
+      { topic: 'Article 410 • Bathtub & Shower Zone', prompt: 'Luminaires within 3 ft horizontally and 8 ft vertically of a bathtub rim or shower threshold must be damp/wet rated, with no cord/pendant fixtures.', hint: "Index: 'Luminaires' → 'Bathtub and shower areas'", options: ['NEC 410.10(D)', 'NEC 410.36(B)', 'NEC 406.9(C)', 'NEC 680.22(B)'], correct: 0, detail: 'NEC 410.10(D) defines the 3 ft × 8 ft bathtub/shower luminaire zone.' },
+      { topic: 'Article 410 • Recessed Fixture Whips', prompt: 'Tap conductors from an accessible box at least 1 ft from a recessed luminaire must be 18 inches to 6 feet long.', hint: "Index: 'Luminaires' → 'Recessed' → 'Tap conductors'", options: ['NEC 410.117(C)', 'NEC 410.116(A)', 'NEC 330.30(D)', 'NEC 350.30'], correct: 0, detail: 'NEC 410.117(C) sets the 1 ft offset and 18"–6\' length limits for fixture whips.' },
+      { topic: 'Article 250 • AC System Grounding', prompt: 'AC systems of 50V to 1000V supplying premises wiring must be grounded where maximum voltage to ground does not exceed 150V.', hint: "Index: 'Grounding' → 'Alternating-current systems' → '50 to 1000 volts'", options: ['NEC 250.20(B)(1)', 'NEC 250.24(A)', 'NEC 250.119', 'NEC 250.52(A)'], correct: 0, detail: 'NEC 250.20(B)(1) requires grounding 50–1000V AC systems when ≤150V to ground.' },
+      { topic: 'Article 406 • Isolated Ground Orange Δ', prompt: 'Receptacles with an isolated grounding connection must be identified by an orange triangle on the face of the device.', hint: "Index: 'Receptacles' → 'Isolated ground'", options: ['NEC 406.3(D)', 'NEC 250.146(D)', 'NEC 406.12', 'NEC 517.18(B)'], correct: 0, detail: 'NEC 406.3(D) mandates an orange triangle on Isolated Ground receptacles.' }
+    ];
+
+    const VISUAL_CARDS = [
+      { title: 'NEMA 5-20R (125V, 20A T-Slot)', mod: 'Module 113.1', q: 'Why does the left neutral slot have a horizontal T-slot?', a: 'Accepts both 15A (5-15P) and 20A (5-20P) 125V plugs; a 20A plug has a horizontal neutral blade so it cannot insert into a 15A 5-15R receptacle.', svg: `<svg viewBox="0 0 120 120" style="width:96px;height:96px;"><circle cx="60" cy="60" r="48" fill="#1e293b" stroke="#f59e0b" stroke-width="3"/><rect x="34" y="36" width="6" height="24" fill="#f8fafc"/><rect x="28" y="45" width="18" height="6" fill="#f8fafc"/><rect x="80" y="38" width="6" height="20" fill="#f8fafc"/><path d="M53,78 h14 v9 a7,7 0 0 1 -14,0 z" fill="#22c55e"/></svg>` },
+      { title: 'NEMA L7-20R (Locking, 277V, 20A)', mod: 'Module 113.1', q: 'What do L, 7, 20, and R designate in L7-20R?', a: 'L = Twist-Locking; 7 = 277V, 2-Pole, 3-Wire Grounding; 20 = 20 Amperes; R = Receptacle.', svg: `<svg viewBox="0 0 120 120" style="width:96px;height:96px;"><circle cx="60" cy="60" r="48" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/><path d="M38,42 A28,28 0 0,1 56,33" fill="none" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/><path d="M82,42 A28,28 0 0,1 85,62" fill="none" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/><path d="M44,82 A28,28 0 0,0 68,86" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/></svg>` },
+      { title: 'Isolated Ground vs. Hospital Grade', mod: 'Module 113.1', q: 'How are IG and Hospital Grade receptacles marked on the face?', a: 'Isolated Ground (NEC 406.3(D)) has an ORANGE TRIANGLE; Hospital Grade has a GREEN DOT.', svg: `<svg viewBox="0 0 160 100" style="width:140px;height:88px;"><rect x="10" y="10" width="62" height="80" rx="8" fill="#ea580c"/><polygon points="41,24 30,42 52,42" fill="#fff"/><text x="41" y="68" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle">IG (406.3)</text><rect x="88" y="10" width="62" height="80" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="2"/><circle cx="119" cy="34" r="8" fill="#22c55e"/><text x="119" y="68" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle">HOSP GRADE</text></svg>` },
+      { title: '4-Way Crossover Switch Contacts', mod: 'Module 114.1', q: 'How many screw terminals are on DPST, 4-Way, and true DPDT switches?', a: 'DPST = 4 terminals; 4-Way = 4 terminals (toggles straight vs. crossover paths); true DPDT = 6 terminals.', svg: `<svg viewBox="0 0 160 100" style="width:140px;height:88px;"><rect x="8" y="10" width="144" height="80" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="2"/><circle cx="30" cy="35" r="4" fill="#eab308"/><circle cx="30" cy="68" r="4" fill="#eab308"/><circle cx="130" cy="35" r="4" fill="#eab308"/><circle cx="130" cy="68" r="4" fill="#eab308"/><line x1="30" y1="35" x2="130" y2="68" stroke="#38bdf8" stroke-width="3"/><line x1="30" y1="68" x2="130" y2="35" stroke="#f59e0b" stroke-width="3"/></svg>` },
+      { title: 'Lamp Shapes: A19 & PAR38', mod: 'Module 115.1', q: 'What do the numbers 19 and 38 mean in A19 and PAR38?', a: 'Maximum bulb diameter in EIGHTHS of an inch: A19 = 19/8" (2-3/8"); PAR38 = 38/8" (4-3/4").', svg: `<svg viewBox="0 0 160 100" style="width:140px;height:88px;"><path d="M30,48 C20,30 24,14 38,14 C52,14 56,30 46,48 L44,62 L32,62 Z" fill="#fef08a" stroke="#eab308" stroke-width="2"/><text x="38" y="85" fill="#e2e8f0" font-size="9" text-anchor="middle">A19</text><polygon points="96,18 144,18 130,60 110,60" fill="#bae6fd" stroke="#38bdf8" stroke-width="2"/><text x="120" y="85" fill="#e2e8f0" font-size="9" text-anchor="middle">PAR38</text></svg>` },
+      { title: 'Blueprint Symbols: Duplex, $, $3', mod: 'Module 116.1', q: 'Identify the standard electrical floor-plan symbols shown:', a: 'Circle with two parallel lines = Duplex Receptacle; $ = Single-Pole Switch; $3 = 3-Way Switch; $4 = 4-Way Switch.', svg: `<svg viewBox="0 0 180 100" style="width:155px;height:88px;"><circle cx="38" cy="40" r="11" fill="none" stroke="#f8fafc" stroke-width="2"/><line x1="27" y1="36" x2="49" y2="36" stroke="#f8fafc" stroke-width="2"/><line x1="27" y1="44" x2="49" y2="44" stroke="#f8fafc" stroke-width="2"/><text x="38" y="72" fill="#94a3b8" font-size="8" text-anchor="middle">Duplex</text><text x="90" y="47" fill="#fbbf24" font-size="20" font-weight="bold" text-anchor="middle">$</text><text x="90" y="72" fill="#94a3b8" font-size="8" text-anchor="middle">1-Pole</text><text x="142" y="47" fill="#38bdf8" font-size="18" font-weight="bold" text-anchor="middle">$3</text><text x="142" y="72" fill="#94a3b8" font-size="8" text-anchor="middle">3-Way</text></svg>` }
+    ];
+
+    class IECApp {
+      constructor() {
+        this.selectedMods = new Set(MODULES.map(m => m.id));
+        this.feedbackMode = 'immediate';
+        this.questionCount = 25;
+
+        this.quizPool = [];
+        this.qIdx = 0;
+        this.answers = {};
+        this.flagged = new Set();
+        this.quizActive = false;
+        this.sessionLabel = 'All Modules (101–116)';
+
+        this.spdTimer = null;
+        this.spdLeft = 90;
+        this.spdScore = 0;
+        this.spdStreak = 0;
+        this.spdIdx = 0;
+        this.spdDone = false;
+
+        this.sim = { sw1: 'UP', sw4: 'STRAIGHT', sw2: 'UP' };
+
+        this.cloudCfg = this.loadCloudCfg();
+        this.syncQueue = this.loadQueue();
+        this.adminPass = localStorage.getItem(ADMIN_KEY) || '2026';
+        this.adminUnlocked = false;
+        this.pendingSwitchId = null;
+
+        this.sse = null;
+        this.isCloudLive = false;
+        this.lastCloudErr = '';
+        this.isFlushing = false;
+
+        this.store = this.loadStore();
+        this.parseQueryOverrides();
+        this.init();
+      }
+
+      loadCloudCfg() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(CLOUD_KEY) || 'null');
+          if (raw && raw.dbUrl && raw.roomCode) return raw;
+        } catch (_) {}
+        return { dbUrl: DEFAULT_FIREBASE_URL, roomCode: DEFAULT_ROOM_CODE };
+      }
+
+      saveCloudCfg() {
+        try { localStorage.setItem(CLOUD_KEY, JSON.stringify(this.cloudCfg)); } catch (_) {}
+      }
+
+      loadQueue() {
+        try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (_) { return []; }
+      }
+
+      saveQueue() {
+        try { localStorage.setItem(QUEUE_KEY, JSON.stringify(this.syncQueue)); } catch (_) {}
+        this.updateSyncBadge();
+      }
+
+      parseQueryOverrides() {
+        try {
+          const p = new URLSearchParams(window.location.search);
+          const db = p.get('db');
+          const rm = p.get('room');
+          if (db && rm) {
+            this.cloudCfg = {
+              dbUrl: db.trim().replace(/\/+$/, ''),
+              roomCode: rm.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || DEFAULT_ROOM_CODE
+            };
+            this.saveCloudCfg();
+          }
+        } catch (_) {}
+      }
+
+      makeProfile(id, name, pin = '') {
+        return {
+          id,
+          name,
+          pin,
+          totalAnswered: 0,
+          totalCorrect: 0,
+          quizzesTaken: 0,
+          necBestScore: 0,
+          moduleStats: {},
+          missedIds: [],
+          history: [],
+          updatedAt: Date.now()
+        };
+      }
+
+      loadStore() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+          if (raw && raw.profiles && Object.keys(raw.profiles).length > 0) {
+            if (!raw.activeId || !raw.profiles[raw.activeId]) {
+              raw.activeId = Object.keys(raw.profiles)[0];
+            }
+            return raw;
+          }
+        } catch (_) {}
+        const id = 'usr_' + Date.now() + '_' + Math.floor(Math.random() * 9999);
+        return {
+          activeId: id,
+          profiles: { [id]: this.makeProfile(id, 'Christian', '') }
+        };
+      }
+
+      saveStore(pushCloud = true) {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(this.store)); } catch (_) {}
+        if (pushCloud) this.enqueueSync(this.store.activeId);
+        this.refreshUI();
+      }
+
+      activeProf() {
+        return this.store.profiles[this.store.activeId];
+      }
+
+      init() {
+        document.getElementById('stat-bank-total').textContent = QUESTIONS.length;
+        this.renderModulePills();
+        this.updatePoolCount();
+        this.renderVisualCards();
+        this.calcBoxFill();
+        this.renderSpeedQuestion();
+        this.refreshUI();
+
+        window.addEventListener('online', () => {
+          this.toast('Back online! Syncing queued progress...');
+          this.connectCloud();
+        });
+        window.addEventListener('offline', () => {
+          this.isCloudLive = false;
+          this.lastCloudErr = 'Device offline';
+          this.updateSyncBadge();
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (!this.quizActive) return;
+          if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+          const k = e.key.toUpperCase();
+          if (k === '1' || k === 'A') this.pickOption(0);
+          else if (k === '2' || k === 'B') this.pickOption(1);
+          else if (k === '3' || k === 'C') this.pickOption(2);
+          else if (k === '4' || k === 'D') this.pickOption(3);
+          else if (e.key === 'Enter' || e.key === 'ArrowRight') {
+            if (this.qIdx < this.quizPool.length - 1) this.nextQuestion();
+          } else if (e.key === 'ArrowLeft') this.prevQuestion();
+        });
+
+        this.connectCloud();
+      }
+
+      // ================= LIVE FIREBASE SYNC ENGINE =================
+      enqueueSync(profId) {
+        if (!this.syncQueue.includes(profId)) {
+          this.syncQueue.push(profId);
+          this.saveQueue();
+        }
+        if (navigator.onLine && this.cloudCfg.dbUrl) this.flushQueue();
+      }
+
+      async flushQueue() {
+        if (this.isFlushing || !navigator.onLine || !this.cloudCfg.dbUrl || this.syncQueue.length === 0) {
+          this.updateSyncBadge();
+          return;
+        }
+        this.isFlushing = true;
+        const base = this.cloudCfg.dbUrl.replace(/\/+$/, '');
+        const room = this.cloudCfg.roomCode;
+        const leftover = [];
+
+        for (const id of this.syncQueue) {
+          const p = this.store.profiles[id];
+          if (!p) continue;
+          const payload = {
+            id: p.id,
+            name: p.name,
+            pin: p.pin || '',
+            totalAnswered: p.totalAnswered || 0,
+            totalCorrect: p.totalCorrect || 0,
+            quizzesTaken: p.quizzesTaken || 0,
+            necBestScore: p.necBestScore || 0,
+            moduleStats: p.moduleStats || {},
+            updatedAt: p.updatedAt || Date.now()
+          };
+          try {
+            const res = await fetch(`${base}/rooms/${encodeURIComponent(room)}/profiles/${encodeURIComponent(id)}.json`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+              this.lastCloudErr = res.status === 401 || res.status === 403
+                ? `HTTP ${res.status}: Firebase Rules locked (set .read & .write to true)`
+                : `HTTP ${res.status}`;
+              throw new Error(this.lastCloudErr);
+            }
+            this.isCloudLive = true;
+            this.lastCloudErr = '';
+          } catch (_) {
+            this.isCloudLive = false;
+            leftover.push(id);
+          }
+        }
+        this.syncQueue = leftover;
+        this.isFlushing = false;
+        this.saveQueue();
+        this.renderLeaderboard();
+      }
+
+      connectCloud() {
+        if (this.sse) { this.sse.close(); this.sse = null; }
+        const { dbUrl, roomCode } = this.cloudCfg;
+        if (!dbUrl || !roomCode) {
+          this.isCloudLive = false;
+          this.updateSyncBadge();
+          return;
+        }
+        this.enqueueSync(this.store.activeId);
+        if (!navigator.onLine) {
+          this.isCloudLive = false;
+          this.lastCloudErr = 'Browser offline';
+          this.updateSyncBadge();
+          return;
+        }
+
+        const base = dbUrl.replace(/\/+$/, '');
+        const url = `${base}/rooms/${encodeURIComponent(roomCode)}/profiles.json`;
+
+        fetch(url)
+          .then(async (r) => {
+            if (!r.ok) {
+              this.lastCloudErr = r.status === 401 || r.status === 403
+                ? `HTTP ${r.status}: Firebase Rules expired/denied (enable .read/.write in Firebase Console)`
+                : `HTTP ${r.status}`;
+              throw new Error(this.lastCloudErr);
+            }
+            return r.json();
+          })
+          .then((data) => {
+            this.isCloudLive = true;
+            this.lastCloudErr = '';
+            if (data && typeof data === 'object') this.mergeRemoteProfiles(data);
+            this.flushQueue();
+            this.updateSyncBadge();
+          })
+          .catch(() => {
+            this.isCloudLive = false;
+            this.updateSyncBadge();
+          });
+
+        try {
+          this.sse = new EventSource(url);
+          const onMsg = (e) => {
+            try {
+              const msg = JSON.parse(e.data);
+              this.isCloudLive = true;
+              this.lastCloudErr = '';
+              if (msg.path === '/' && msg.data && typeof msg.data === 'object') {
+                this.mergeRemoteProfiles(msg.data);
+              } else if (msg.path && msg.path.length > 1 && msg.data) {
+                const pid = msg.path.replace(/^\//, '');
+                this.mergeRemoteProfiles({ [pid]: msg.data });
+              }
+              this.updateSyncBadge();
+            } catch (_) {}
+          };
+          this.sse.addEventListener('put', onMsg);
+          this.sse.addEventListener('patch', onMsg);
+          this.sse.onerror = () => {
+            this.isCloudLive = false;
+            this.updateSyncBadge();
+          };
+        } catch (_) {
+          this.isCloudLive = false;
+          this.updateSyncBadge();
+        }
+      }
+
+      mergeRemoteProfiles(map) {
+        let dirty = false;
+        Object.entries(map).forEach(([id, rem]) => {
+          if (!rem || typeof rem !== 'object' || !rem.name) return;
+          const loc = this.store.profiles[id];
+          if (!loc) {
+            this.store.profiles[id] = {
+              id,
+              name: rem.name,
+              pin: rem.pin || '',
+              totalAnswered: rem.totalAnswered || 0,
+              totalCorrect: rem.totalCorrect || 0,
+              quizzesTaken: rem.quizzesTaken || 0,
+              necBestScore: rem.necBestScore || 0,
+              moduleStats: rem.moduleStats || {},
+              missedIds: [],
+              history: [],
+              updatedAt: rem.updatedAt || Date.now()
+            };
+            dirty = true;
+          } else {
+            if ((rem.totalAnswered || 0) > (loc.totalAnswered || 0) || (rem.updatedAt || 0) > (loc.updatedAt || 0)) {
+              loc.name = rem.name;
+              if (rem.pin !== undefined) loc.pin = rem.pin;
+              loc.totalAnswered = Math.max(loc.totalAnswered || 0, rem.totalAnswered || 0);
+              loc.totalCorrect = Math.max(loc.totalCorrect || 0, rem.totalCorrect || 0);
+              loc.quizzesTaken = Math.max(loc.quizzesTaken || 0, rem.quizzesTaken || 0);
+              loc.necBestScore = Math.max(loc.necBestScore || 0, rem.necBestScore || 0);
+              if (rem.moduleStats) loc.moduleStats = { ...loc.moduleStats, ...rem.moduleStats };
+              loc.updatedAt = Math.max(loc.updatedAt || 0, rem.updatedAt || Date.now());
+              dirty = true;
+            }
+          }
+        });
+        if (dirty) {
+          try { localStorage.setItem(STORE_KEY, JSON.stringify(this.store)); } catch (_) {}
+          this.refreshUI();
+        }
+      }
+
+      async syncNow() {
+        this.enqueueSync(this.store.activeId);
+        await this.flushQueue();
+        this.connectCloud();
+        this.toast(this.isCloudLive ? `Synced with Room ${this.cloudCfg.roomCode}!` : (this.lastCloudErr || 'Offline — changes queued locally.'));
+      }
+
+      updateSyncBadge() {
+        const btn = document.getElementById('sync-status-btn');
+        const dot = document.getElementById('sync-dot');
+        const lbl = document.getElementById('sync-label');
+        const qLen = this.syncQueue.length;
+
+        const diagSt = document.getElementById('cloud-diag-status');
+        const diagDet = document.getElementById('cloud-diag-detail');
+        const errBox = document.getElementById('cloud-error-help');
+
+        if (!this.cloudCfg.dbUrl) {
+          btn.className = 'pill-btn';
+          dot.className = 'dot dot-slate';
+          lbl.textContent = 'Local Only';
+          if (diagSt) diagSt.textContent = 'Local Only';
+        } else if (!navigator.onLine || !this.isCloudLive || qLen > 0) {
+          btn.className = 'pill-btn pill-sync-warn';
+          dot.className = 'dot dot-amber';
+          lbl.textContent = `Offline Mode (${qLen} queued)`;
+          if (diagSt) { diagSt.textContent = 'Offline / Queued'; diagSt.style.color = 'var(--amber-dark)'; }
+        } else {
+          btn.className = 'pill-btn pill-sync-ok';
+          dot.className = 'dot dot-green';
+          lbl.textContent = 'Live Synced';
+          if (diagSt) { diagSt.textContent = `Live Synced (${this.cloudCfg.roomCode})`; diagSt.style.color = 'var(--emerald)'; }
+        }
+
+        if (diagDet) diagDet.textContent = `Queue: ${qLen} pending • Network: ${navigator.onLine ? 'Online' : 'Offline'}`;
+        if (errBox) {
+          if (this.lastCloudErr) {
+            errBox.classList.remove('hidden');
+            errBox.textContent = `Connection Note: ${this.lastCloudErr}`;
+          } else {
+            errBox.classList.add('hidden');
+          }
+        }
+      }
+
+      // ================= CLOUD MODAL & INVITE LINK =================
+      openCloudModal() {
+        document.getElementById('cfg-db-url').value = this.cloudCfg.dbUrl || DEFAULT_FIREBASE_URL;
+        document.getElementById('cfg-room-code').value = this.cloudCfg.roomCode || DEFAULT_ROOM_CODE;
+        this.updateInviteInput();
+        this.updateSyncBadge();
+        document.getElementById('modal-cloud').classList.remove('hidden');
+      }
+      closeCloudModal() { document.getElementById('modal-cloud').classList.add('hidden'); }
+
+      isSandboxOrFile() {
+        const p = window.location.protocol;
+        return p === 'blob:' || p === 'file:' || window.location.href.startsWith('about:') || window.location.href.includes('scf.usercontent.goog');
+      }
+
+      buildInviteUrl() {
+        const db = (document.getElementById('cfg-db-url').value.trim() || this.cloudCfg.dbUrl).replace(/\/+$/, '');
+        const rm = (document.getElementById('cfg-room-code').value.trim() || this.cloudCfg.roomCode).toUpperCase();
+        const q = `?db=${encodeURIComponent(db)}&room=${encodeURIComponent(rm)}`;
+        if (!this.isSandboxOrFile() && window.location.protocol.startsWith('http')) {
+          return `${window.location.origin}${window.location.pathname}${q}`;
+        }
+        return `${window.location.href.split('?')[0]}${q}`;
+      }
+
+      updateInviteInput() {
+        document.getElementById('share-link-input').value = this.buildInviteUrl();
+        document.getElementById('sandbox-warn').classList.toggle('hidden', !this.isSandboxOrFile());
+      }
+
+      saveCloudSettings() {
+        const dbUrl = document.getElementById('cfg-db-url').value.trim().replace(/\/+$/, '');
+        const roomCode = document.getElementById('cfg-room-code').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || DEFAULT_ROOM_CODE;
+        if (!dbUrl.startsWith('https://')) {
+          this.toast('Database URL must start with https://');
+          return;
+        }
+        this.cloudCfg = { dbUrl, roomCode };
+        this.saveCloudCfg();
+        this.updateInviteInput();
+        this.connectCloud();
+        this.toast(`Saved & connecting to Room ${roomCode}...`);
+      }
+
+      restoreDefaultCloud() {
+        this.cloudCfg = { dbUrl: DEFAULT_FIREBASE_URL, roomCode: DEFAULT_ROOM_CODE };
+        this.saveCloudCfg();
+        document.getElementById('cfg-db-url').value = DEFAULT_FIREBASE_URL;
+        document.getElementById('cfg-room-code').value = DEFAULT_ROOM_CODE;
+        this.updateInviteInput();
+        this.connectCloud();
+        this.toast('Restored default IEC-2026-SEM1 database!');
+      }
+
+      copyText(text, msg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => this.toast(msg)).catch(() => this.fallbackCopy(text, msg));
+        } else {
+          this.fallbackCopy(text, msg);
+        }
+      }
+      fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); this.toast(msg); } catch (_) { this.toast('Copy manually from the box.'); }
+        document.body.removeChild(ta);
+      }
+      copyInviteLink() {
+        this.saveCloudSettings();
+        this.copyText(this.buildInviteUrl(), 'Copied Study Group Invite Link!');
+      }
+      copyCredentials() {
+        const txt = `IEC Study Suite Live Sync\nFirebase URL: ${this.cloudCfg.dbUrl}\nRoom Code: ${this.cloudCfg.roomCode}`;
+        this.copyText(txt, 'Copied Firebase URL & Room Code!');
+      }
+
+      // ================= PROFILE SWITCHER, PINS & ADMIN =================
+      openProfileModal() {
+        this.pendingSwitchId = null;
+        document.getElementById('pin-prompt-box').classList.add('hidden');
+        const p = this.activeProf();
+        document.getElementById('modal-active-prof-lbl').textContent = p.name;
+        document.getElementById('edit-prof-name').value = p.name;
+        document.getElementById('edit-prof-pin').value = p.pin || '';
+        this.renderProfileModalList();
+        this.renderAdminSelect();
+        document.getElementById('modal-profile').classList.remove('hidden');
+      }
+      closeProfileModal() { document.getElementById('modal-profile').classList.add('hidden'); }
+
+      renderProfileModalList() {
+        const grid = document.getElementById('profile-list-grid');
+        grid.innerHTML = '';
+        Object.values(this.store.profiles).forEach(p => {
+          const isMe = p.id === this.store.activeId;
+          const avg = p.totalAnswered > 0 ? Math.round((p.totalCorrect / p.totalAnswered) * 100) : 0;
+          const btn = document.createElement('button');
+          btn.className = `preset-card ${isMe ? 'highlight' : ''}`;
+          btn.style.padding = '0.7rem';
+          btn.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:0.82rem;">${p.name} ${p.pin ? '🔒' : ''}</strong>
+              <span style="font-size:0.66rem; font-weight:800; color:${isMe ? 'var(--amber-dark)' : 'var(--sky)'};">${isMe ? 'ACTIVE' : 'Switch →'}</span>
+            </div>
+            <div class="mono" style="font-size:0.7rem; color:var(--text-dim); margin-top:0.2rem;">
+              ${p.quizzesTaken} quizzes • ${avg}% avg
+            </div>
+          `;
+          btn.onclick = () => this.requestSwitchProfile(p.id);
+          grid.appendChild(btn);
+        });
+      }
+
+      requestSwitchProfile(id) {
+        if (id === this.store.activeId) { this.closeProfileModal(); return; }
+        const target = this.store.profiles[id];
+        if (!target) return;
+        if (target.pin && !this.adminUnlocked) {
+          this.pendingSwitchId = id;
+          document.getElementById('pin-prompt-title').textContent = `Enter PIN for "${target.name}":`;
+          document.getElementById('pin-prompt-input').value = '';
+          document.getElementById('pin-prompt-box').classList.remove('hidden');
+          document.getElementById('pin-prompt-input').focus();
+        } else {
+          this.store.activeId = id;
+          this.saveStore(false);
+          this.toast(`Switched to ${target.name}`);
+          this.closeProfileModal();
+        }
+      }
+
+      verifySwitchPin() {
+        const target = this.store.profiles[this.pendingSwitchId];
+        const val = document.getElementById('pin-prompt-input').value.trim();
+        if (target && val === target.pin) {
+          this.store.activeId = target.id;
+          this.saveStore(false);
+          this.toast(`Unlocked ${target.name}`);
+          this.closeProfileModal();
+        } else {
+          this.toast('Incorrect PIN.');
+        }
+      }
+      cancelSwitchPin() {
+        this.pendingSwitchId = null;
+        document.getElementById('pin-prompt-box').classList.add('hidden');
+      }
+
+      renameActiveProfile() {
+        const val = document.getElementById('edit-prof-name').value.trim();
+        if (!val) { this.toast('Enter a valid name.'); return; }
+        const p = this.activeProf();
+        p.name = val;
+        p.updatedAt = Date.now();
+        this.saveStore(true);
+        this.renderProfileModalList();
+        this.renderAdminSelect();
+        document.getElementById('modal-active-prof-lbl').textContent = val;
+        this.toast(`Renamed profile to "${val}"`);
+      }
+
+      updateActivePin() {
+        const pin = document.getElementById('edit-prof-pin').value.trim();
+        if (!pin) { this.toast('Enter a PIN first or click Clear.'); return; }
+        const p = this.activeProf();
+        p.pin = pin;
+        p.updatedAt = Date.now();
+        this.saveStore(true);
+        this.renderProfileModalList();
+        this.toast(`PIN saved for ${p.name}!`);
+      }
+
+      removeActivePin() {
+        const p = this.activeProf();
+        p.pin = '';
+        p.updatedAt = Date.now();
+        document.getElementById('edit-prof-pin').value = '';
+        this.saveStore(true);
+        this.renderProfileModalList();
+        this.toast(`PIN removed from ${p.name}`);
+      }
+
+      createNewProfile() {
+        const name = document.getElementById('new-prof-name').value.trim();
+        const pin = document.getElementById('new-prof-pin').value.trim();
+        if (!name) { this.toast('Enter an apprentice name.'); return; }
+
+        // Duplicate Name Guard: link existing profile instead of creating duplicate
+        const existing = Object.values(this.store.profiles).find(
+          pr => pr.name.trim().toLowerCase() === name.toLowerCase()
+        );
+        if (existing) {
+          this.toast(`Profile "${existing.name}" already exists—switching to existing profile!`);
+          this.requestSwitchProfile(existing.id);
+          return;
+        }
+
+        const id = 'usr_' + Date.now() + '_' + Math.floor(Math.random() * 9999);
+        this.store.profiles[id] = this.makeProfile(id, name, pin);
+        this.store.activeId = id;
+        document.getElementById('new-prof-name').value = '';
+        document.getElementById('new-prof-pin').value = '';
+        this.saveStore(true);
+        this.toast(`Created & switched to "${name}"`);
+        this.closeProfileModal();
+      }
+
+      // Admin Functions
+      unlockAdmin() {
+        const entered = document.getElementById('admin-passcode-input').value.trim();
+        if (entered === this.adminPass) {
+          this.adminUnlocked = true;
+          document.getElementById('admin-unlock-row').classList.add('hidden');
+          document.getElementById('admin-panel-body').classList.remove('hidden');
+          document.getElementById('admin-lock-status').textContent = 'Unlocked ✓';
+          document.getElementById('admin-lock-status').style.color = 'var(--emerald)';
+          this.renderAdminSelect();
+          this.toast('Group Admin Controls Unlocked');
+        } else {
+          this.toast('Incorrect Admin Passcode');
+        }
+      }
+
+      lockAdmin() {
+        this.adminUnlocked = false;
+        document.getElementById('admin-unlock-row').classList.remove('hidden');
+        document.getElementById('admin-panel-body').classList.add('hidden');
+        document.getElementById('admin-lock-status').textContent = 'Locked';
+        document.getElementById('admin-lock-status').style.color = 'var(--text-dim)';
+      }
+
+      changeAdminPasscode() {
+        const next = document.getElementById('new-admin-passcode').value.trim();
+        if (!next) { this.toast('Enter a new passcode.'); return; }
+        this.adminPass = next;
+        try { localStorage.setItem(ADMIN_KEY, next); } catch (_) {}
+        document.getElementById('new-admin-passcode').value = '';
+        this.toast('Admin passcode updated!');
+      }
+
+      renderAdminSelect() {
+        const sel = document.getElementById('admin-target-select');
+        sel.innerHTML = Object.values(this.store.profiles)
+          .map(p => `<option value="${p.id}">${p.name} (${p.totalAnswered} Qs${p.pin ? ' • PIN' : ''})</option>`)
+          .join('');
+      }
+
+      adminClearMemberPin() {
+        if (!this.adminUnlocked) return;
+        const id = document.getElementById('admin-target-select').value;
+        const p = this.store.profiles[id];
+        if (!p) return;
+        p.pin = '';
+        p.updatedAt = Date.now();
+        this.saveStore(true);
+        this.renderProfileModalList();
+        this.renderAdminSelect();
+        this.toast(`Cleared PIN for ${p.name}`);
+      }
+
+      async adminDeleteMember() {
+        if (!this.adminUnlocked) return;
+        const id = document.getElementById('admin-target-select').value;
+        const allIds = Object.keys(this.store.profiles);
+        if (allIds.length <= 1) {
+          this.toast('Cannot delete the last remaining profile.');
+          return;
+        }
+        const targetName = this.store.profiles[id]?.name || id;
+        delete this.store.profiles[id];
+        if (this.store.activeId === id) {
+          this.store.activeId = Object.keys(this.store.profiles)[0];
+        }
+        this.saveStore(false);
+        this.renderProfileModalList();
+        this.renderAdminSelect();
+
+        if (this.cloudCfg.dbUrl && navigator.onLine) {
+          try {
+            const base = this.cloudCfg.dbUrl.replace(/\/+$/, '');
+            await fetch(`${base}/rooms/${encodeURIComponent(this.cloudCfg.roomCode)}/profiles/${encodeURIComponent(id)}.json`, { method: 'DELETE' });
+          } catch (_) {}
+        }
+        this.toast(`Deleted "${targetName}" locally & from Firebase`);
+      }
+
+      async mergeDuplicateProfiles() {
+        if (!this.adminUnlocked) return;
+        const byName = {};
+        const toDelete = [];
+
+        Object.values(this.store.profiles).forEach(p => {
+          const key = p.name.trim().toLowerCase();
+          if (!byName[key]) {
+            byName[key] = p;
+          } else {
+            const keep = byName[key];
+            keep.totalAnswered += (p.totalAnswered || 0);
+            keep.totalCorrect += (p.totalCorrect || 0);
+            keep.quizzesTaken += (p.quizzesTaken || 0);
+            keep.necBestScore = Math.max(keep.necBestScore || 0, p.necBestScore || 0);
+            keep.pin = keep.pin || p.pin || '';
+            keep.updatedAt = Date.now();
+            Object.entries(p.moduleStats || {}).forEach(([m, st]) => {
+              if (!keep.moduleStats[m]) keep.moduleStats[m] = { correct: 0, total: 0 };
+              keep.moduleStats[m].correct += st.correct;
+              keep.moduleStats[m].total += st.total;
+            });
+            toDelete.push(p.id);
+          }
+        });
+
+        if (toDelete.length === 0) {
+          this.toast('No duplicate profile names found.');
+          return;
+        }
+
+        toDelete.forEach(id => {
+          if (this.store.activeId === id) {
+            const keepName = this.store.profiles[id].name.trim().toLowerCase();
+            this.store.activeId = byName[keepName].id;
+          }
+          delete this.store.profiles[id];
+        });
+
+        this.saveStore(true);
+        this.renderProfileModalList();
+        this.renderAdminSelect();
+
+        if (this.cloudCfg.dbUrl && navigator.onLine) {
+          const base = this.cloudCfg.dbUrl.replace(/\/+$/, '');
+          for (const id of toDelete) {
+            try {
+              await fetch(`${base}/rooms/${encodeURIComponent(this.cloudCfg.roomCode)}/profiles/${encodeURIComponent(id)}.json`, { method: 'DELETE' });
+            } catch (_) {}
+          }
+        }
+        this.toast(`Merged ${toDelete.length} duplicate profile(s)!`);
+      }
+
+      // ================= UI & NAVIGATION =================
+      toggleTheme() { document.documentElement.classList.toggle('dark'); }
+
+      switchTab(tab) {
+        ['quiz', 'speed', 'visuals', 'lab', 'progress', 'leaderboard'].forEach(t => {
+          document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+          document.getElementById(`nav-${t}`).classList.toggle('active', t === tab);
+        });
+        if (tab === 'progress' || tab === 'leaderboard') this.refreshUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(this._tTimer);
+        this._tTimer = setTimeout(() => el.classList.remove('show'), 3200);
+      }
+
+      refreshUI() {
+        const p = this.activeProf();
+        if (!p) return;
+        const avg = p.totalAnswered > 0 ? Math.round((p.totalCorrect / p.totalAnswered) * 100) : 0;
+
+        document.getElementById('header-profile-name').textContent = p.name;
+        document.getElementById('hero-user-name').textContent = p.name;
+        document.getElementById('hero-room-name').textContent = this.cloudCfg.roomCode;
+        document.getElementById('lb-room-tag').textContent = `Room: ${this.cloudCfg.roomCode} • Real-Time Sync`;
+
+        document.getElementById('stat-user-avg').textContent = p.totalAnswered > 0 ? `${avg}%` : '--%';
+        document.getElementById('stat-nec-best').textContent = p.necBestScore || 0;
+        document.getElementById('spd-best-label').textContent = `${p.necBestScore || 0} pts`;
+
+        document.getElementById('dash-name').textContent = p.name;
+        document.getElementById('dash-pin-status').textContent = p.pin ? '🔒 PIN Protected' : 'Open Profile';
+        document.getElementById('kpi-avg').textContent = `${avg}%`;
+        document.getElementById('kpi-total').textContent = p.totalAnswered;
+        document.getElementById('kpi-correct').textContent = `${p.totalCorrect} Correct`;
+        document.getElementById('kpi-nec').textContent = `${p.necBestScore || 0} pts`;
+        const mLen = (p.missedIds || []).length;
+        document.getElementById('kpi-missed').textContent = mLen;
+        document.getElementById('dash-missed-cnt').textContent = mLen;
+
+        this.renderDashModules(p);
+        this.renderDashHistory(p);
+        this.renderLeaderboard();
+      }
+
+      // ================= QUIZ ENGINE =================
+      renderModulePills() {
+        const box = document.getElementById('module-pills-container');
+        box.innerHTML = '';
+        MODULES.forEach(m => {
+          const active = this.selectedMods.has(m.id);
+          const cnt = QUESTIONS.filter(q => q.module === m.id).length;
+          const btn = document.createElement('button');
+          btn.className = `mod-pill ${active ? 'active' : ''}`;
+          btn.innerHTML = `<span>${m.label}</span><span class="badge-cnt mono">${cnt}</span>`;
+          btn.onclick = () => {
+            if (this.selectedMods.has(m.id)) this.selectedMods.delete(m.id);
+            else this.selectedMods.add(m.id);
+            this.renderModulePills();
+            this.updatePoolCount();
+          };
+          box.appendChild(btn);
+        });
+      }
+
+      setAllModules(on) {
+        this.selectedMods.clear();
+        if (on) MODULES.forEach(m => this.selectedMods.add(m.id));
+        this.renderModulePills();
+        this.updatePoolCount();
+      }
+
+      setModuleRange(a, b) {
+        this.selectedMods.clear();
+        MODULES.forEach(m => { if (m.id >= a && m.id <= b) this.selectedMods.add(m.id); });
+        this.renderModulePills();
+        this.updatePoolCount();
+      }
+
+      setFeedbackMode(mode) {
+        this.feedbackMode = mode;
+        document.getElementById('mode-box-immediate').classList.toggle('active', mode === 'immediate');
+        document.getElementById('mode-box-post').classList.toggle('active', mode === 'post');
+        document.querySelector('#mode-box-immediate input').checked = mode === 'immediate';
+        document.querySelector('#mode-box-post input').checked = mode === 'post';
+      }
+
+      setQuestionCount(cnt) {
+        this.questionCount = cnt;
+        document.querySelectorAll('.count-btn').forEach(b => {
+          b.classList.toggle('active', Number(b.dataset.cnt) === cnt);
+        });
+      }
+
+      applyPreset(key) {
+        this.selectedMods.clear();
+        if (key === 'final') {
+          MODULES.forEach(m => this.selectedMods.add(m.id));
+          this.setQuestionCount(30);
+          this.setFeedbackMode('post');
+        } else if (key === 'secondHalf') {
+          [110,111,112,113,114,115,116].forEach(id => this.selectedMods.add(id));
+          this.setQuestionCount(25);
+          this.setFeedbackMode('immediate');
+        } else if (key === 'firstHalf') {
+          [101,102,103,104,105,106,107,108].forEach(id => this.selectedMods.add(id));
+          this.setQuestionCount(25);
+          this.setFeedbackMode('immediate');
+        } else if (key === 'theoryMath') {
+          [102,104,107].forEach(id => this.selectedMods.add(id));
+          this.setQuestionCount(15);
+          this.setFeedbackMode('immediate');
+        } else if (key === 'conduitBending') {
+          [106,110,111].forEach(id => this.selectedMods.add(id));
+          this.setQuestionCount(15);
+          this.setFeedbackMode('immediate');
+        }
+        this.renderModulePills();
+        this.updatePoolCount();
+        this.toast('Study preset configured!');
+      }
+
+      updatePoolCount() {
+        const n = QUESTIONS.filter(q => this.selectedMods.has(q.module)).length;
+        document.getElementById('pool-size-label').textContent = `${n} Question${n === 1 ? '' : 's'}`;
+      }
+
+      startWeakSpotDrill() {
+        const p = this.activeProf();
+        const missed = new Set(p.missedIds || []);
+        const ranked = QUESTIONS.map(q => {
+          let w = Math.random() * 10;
+          if (missed.has(q.id)) w += 100;
+          const st = (p.moduleStats || {})[String(q.module)];
+          if (!st || st.total === 0) w += 40;
+          else {
+            const pct = (st.correct / st.total) * 100;
+            if (pct < 70) w += (80 - pct);
+          }
+          return { q, w };
+        }).sort((a, b) => b.w - a.w);
+
+        this.setFeedbackMode('immediate');
+        this.startQuiz(ranked.slice(0, 10).map(x => x.q), '🎯 Smart Weak-Spot Drill');
+      }
+
+      startQuiz(customPool = null, label = null) {
+        let pool = customPool ? [...customPool] : QUESTIONS.filter(q => this.selectedMods.has(q.module));
+        if (pool.length === 0) { this.toast('Select at least one module first.'); return; }
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        if (!customPool) pool = pool.slice(0, Math.min(this.questionCount, pool.length));
+
+        this.quizPool = pool;
+        this.qIdx = 0;
+        this.answers = {};
+        this.flagged = new Set();
+        this.quizActive = true;
+        this.sessionLabel = label || (this.selectedMods.size === MODULES.length ? 'All Modules (101–116)' : `${this.selectedMods.size} Modules`);
+
+        document.getElementById('q-mode-label').textContent = this.feedbackMode === 'immediate' ? 'Immediate Feedback' : 'Post-Test Review';
+        this.switchTab('quiz');
+        document.getElementById('quiz-setup-view').classList.add('hidden');
+        document.getElementById('quiz-results-view').classList.add('hidden');
+        document.getElementById('quiz-active-view').classList.remove('hidden');
+        this.renderQuestion();
+        this.renderPalette();
+      }
+
+      renderQuestion() {
+        const q = this.quizPool[this.qIdx];
+        if (!q) return;
+        const mod = MODULES.find(m => m.id === q.module);
+        document.getElementById('q-mod-badge').textContent = mod ? mod.label.toUpperCase() : `MOD ${q.module}`;
+        document.getElementById('q-id-label').textContent = `ID: ${q.id}`;
+        document.getElementById('q-progress-text').textContent = `${this.qIdx + 1} / ${this.quizPool.length}`;
+        document.getElementById('q-progress-bar').style.width = `${((this.qIdx + 1) / this.quizPool.length) * 100}%`;
+        document.getElementById('q-prompt-text').textContent = q.prompt;
+
+        const chosen = this.answers[q.id];
+        const answered = chosen !== undefined;
+        const list = document.getElementById('q-options-list');
+        list.innerHTML = '';
+
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          if (this.feedbackMode === 'immediate' && answered) {
+            if (i === q.correct) btn.classList.add('correct');
+            else if (i === chosen) btn.classList.add('wrong');
+          } else if (i === chosen) {
+            btn.classList.add('selected');
+          }
+          btn.innerHTML = `<span class="opt-letter mono">${String.fromCharCode(65 + i)}</span><span>${opt}</span>`;
+          btn.onclick = () => this.pickOption(i);
+          list.appendChild(btn);
+        });
+
+        const fb = document.getElementById('q-feedback-panel');
+        if (this.feedbackMode === 'immediate' && answered) {
+          const ok = chosen === q.correct;
+          fb.className = `feedback-box space-y-sm ${ok ? 'feedback-ok' : 'feedback-err'}`;
+          document.getElementById('q-feedback-title').textContent = ok
+            ? '✓ Correct!'
+            : `✗ Incorrect — Correct Answer: ${String.fromCharCode(65 + q.correct)}`;
+          document.getElementById('q-feedback-body').innerHTML = q.explanation.split('\n').map(l => `<p>${l}</p>`).join('');
+          document.getElementById('q-feedback-citation').textContent = q.citation;
+        } else {
+          fb.classList.add('hidden');
+        }
+
+        document.getElementById('q-prev-btn').disabled = this.qIdx === 0;
+        const isLast = this.qIdx === this.quizPool.length - 1;
+        document.getElementById('q-next-btn').classList.toggle('hidden', isLast);
+        document.getElementById('q-submit-btn').classList.toggle('hidden', !isLast);
+      }
+
+      pickOption(i) {
+        const q = this.quizPool[this.qIdx];
+        if (!q) return;
+        if (this.feedbackMode === 'immediate' && this.answers[q.id] !== undefined) return;
+        this.answers[q.id] = i;
+        this.renderQuestion();
+        this.renderPalette();
+      }
+
+      nextQuestion() {
+        if (this.qIdx < this.quizPool.length - 1) {
+          this.qIdx++;
+          this.renderQuestion();
+          this.renderPalette();
+        }
+      }
+
+      prevQuestion() {
+        if (this.qIdx > 0) {
+          this.qIdx--;
+          this.renderQuestion();
+          this.renderPalette();
+        }
+      }
+
+      toggleFlag() {
+        const q = this.quizPool[this.qIdx];
+        if (!q) return;
+        if (this.flagged.has(q.id)) this.flagged.delete(q.id);
+        else this.flagged.add(q.id);
+        this.renderPalette();
+      }
+
+      renderPalette() {
+        const grid = document.getElementById('q-palette-grid');
+        grid.innerHTML = '';
+        this.quizPool.forEach((q, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'pal-btn mono';
+          if (idx === this.qIdx) btn.classList.add('current');
+          else if (this.answers[q.id] !== undefined) {
+            if (this.feedbackMode === 'immediate') {
+              btn.classList.add(this.answers[q.id] === q.correct ? 'ans-ok' : 'ans-bad');
+            } else {
+              btn.classList.add('ans-neutral');
+            }
+          }
+          btn.textContent = idx + 1;
+          if (this.flagged.has(q.id)) {
+            const dot = document.createElement('span');
+            dot.className = 'flag-dot';
+            btn.appendChild(dot);
+          }
+          btn.onclick = () => { this.qIdx = idx; this.renderQuestion(); this.renderPalette(); };
+          grid.appendChild(btn);
+        });
+      }
+
+      exitQuiz() {
+        this.quizActive = false;
+        this.resetQuizView();
+      }
+
+      resetQuizView() {
+        document.getElementById('quiz-active-view').classList.add('hidden');
+        document.getElementById('quiz-results-view').classList.add('hidden');
+        document.getElementById('quiz-setup-view').classList.remove('hidden');
+      }
+
+      finishQuiz() {
+        this.quizActive = false;
+        const p = this.activeProf();
+        let right = 0;
+        const total = this.quizPool.length;
+        const modBreak = {};
+        const missedSet = new Set(p.missedIds || []);
+
+        this.quizPool.forEach(q => {
+          const ok = this.answers[q.id] === q.correct;
+          if (ok) { right++; missedSet.delete(q.id); }
+          else missedSet.add(q.id);
+
+          if (!modBreak[q.module]) modBreak[q.module] = { c: 0, t: 0 };
+          modBreak[q.module].t++;
+          if (ok) modBreak[q.module].c++;
+
+          const mk = String(q.module);
+          if (!p.moduleStats[mk]) p.moduleStats[mk] = { correct: 0, total: 0 };
+          p.moduleStats[mk].total++;
+          if (ok) p.moduleStats[mk].correct++;
+        });
+
+        const pct = Math.round((right / total) * 100);
+        p.totalAnswered += total;
+        p.totalCorrect += right;
+        p.quizzesTaken += 1;
+        p.missedIds = Array.from(missedSet);
+        p.updatedAt = Date.now();
+        p.history.unshift({
+          date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+          scope: this.sessionLabel,
+          mode: this.feedbackMode === 'immediate' ? 'Immediate' : 'Post-Test',
+          score: `${right}/${total} (${pct}%)`,
+          pct
+        });
+        this.saveStore(true);
+
+        document.getElementById('res-pct').textContent = `${pct}%`;
+        document.getElementById('res-frac').textContent = `${right} / ${total}`;
+        const badge = document.getElementById('res-score-badge');
+        if (pct >= 70) {
+          badge.style.borderColor = '#10b981';
+          badge.style.background = 'var(--emerald-bg)';
+          document.getElementById('res-verdict').textContent = `PASSED (≥70%)! Synced to ${p.name}'s profile.`;
+        } else {
+          badge.style.borderColor = '#ef4444';
+          badge.style.background = 'var(--red-bg)';
+          document.getElementById('res-verdict').textContent = `Below 70% threshold. Missed questions saved to your review queue.`;
+        }
+
+        const mbGrid = document.getElementById('res-mod-breakdown');
+        mbGrid.innerHTML = Object.entries(modBreak).map(([mId, st]) => {
+          const mp = Math.round((st.c / st.t) * 100);
+          return `<div style="padding:0.65rem; border-radius:10px; background:var(--bg-sub); border:1px solid var(--border-soft); font-size:0.76rem;">
+            <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:0.35rem;">
+              <span>Module ${mId}</span><span class="mono">${st.c}/${st.t} (${mp}%)</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" style="width:${mp}%; background:${mp >= 70 ? '#10b981' : '#f59e0b'};"></div></div>
+          </div>`;
+        }).join('');
+
+        document.getElementById('res-retake-missed-btn').classList.toggle('hidden', right === total);
+        this.renderReviewList('all');
+
+        document.getElementById('quiz-active-view').classList.add('hidden');
+        document.getElementById('quiz-results-view').classList.remove('hidden');
+      }
+
+      renderReviewList(mode) {
+        const list = document.getElementById('res-review-list');
+        list.innerHTML = '';
+        this.quizPool.forEach((q, idx) => {
+          const ans = this.answers[q.id];
+          const ok = ans === q.correct;
+          if (mode === 'missed' && ok) return;
+          const div = document.createElement('div');
+          div.style.padding = '0.9rem';
+          div.style.borderRadius = '12px';
+          div.style.border = `1px solid ${ok ? 'var(--border-soft)' : 'rgba(239,68,68,0.45)'}`;
+          div.style.background = ok ? 'var(--bg-sub)' : 'var(--red-bg)';
+          div.className = 'space-y-sm';
+          div.innerHTML = `
+            <div style="font-size:0.72rem; font-weight:800; color:${ok ? 'var(--emerald)' : 'var(--red)'};">
+              ${ok ? '✓ CORRECT' : '✗ MISSED'} • Q${idx + 1} (Module ${q.module})
+            </div>
+            <div style="font-weight:700; font-size:0.88rem;">${q.prompt}</div>
+            <div style="font-size:0.78rem;">
+              Your Answer: <strong>${ans !== undefined ? q.options[ans] : 'Unanswered'}</strong><br/>
+              ${!ok ? `Correct Answer: <strong style="color:var(--emerald);">${q.options[q.correct]}</strong>` : ''}
+            </div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">${q.explanation}</div>
+            <div class="mono" style="font-size:0.7rem; color:var(--text-dim);">📚 ${q.citation}</div>
+          `;
+          list.appendChild(div);
+        });
+      }
+
+      retakeMissed() {
+        const missed = this.quizPool.filter(q => this.answers[q.id] !== q.correct);
+        if (missed.length > 0) {
+          this.setFeedbackMode('immediate');
+          this.startQuiz(missed, 'Missed Questions Drill');
+        }
+      }
+
+      // ================= NEC SPEED TRAINER =================
+      startSpeedRound(timed) {
+        clearInterval(this.spdTimer);
+        this.spdScore = 0;
+        this.spdStreak = 0;
+        this.spdLeft = 90;
+        this.spdIdx = Math.floor(Math.random() * NEC_SPEED_ITEMS.length);
+        document.getElementById('spd-score').textContent = '0';
+        document.getElementById('spd-streak').textContent = '0🔥';
+
+        if (timed) {
+          document.getElementById('spd-timer').textContent = '01:30';
+          this.spdTimer = setInterval(() => {
+            this.spdLeft--;
+            const m = Math.floor(this.spdLeft / 60);
+            const s = this.spdLeft % 60;
+            document.getElementById('spd-timer').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+            if (this.spdLeft <= 0) {
+              clearInterval(this.spdTimer);
+              this.toast(`Time's up! NEC Speed Score: ${this.spdScore} pts`);
+            }
+          }, 1000);
+        } else {
+          document.getElementById('spd-timer').textContent = 'UNTIMED';
+        }
+        this.renderSpeedQuestion();
+      }
+
+      renderSpeedQuestion() {
+        this.spdDone = false;
+        const item = NEC_SPEED_ITEMS[this.spdIdx % NEC_SPEED_ITEMS.length];
+        document.getElementById('spd-topic').textContent = item.topic;
+        document.getElementById('spd-prompt').textContent = item.prompt;
+        document.getElementById('spd-hint').textContent = item.hint;
+        document.getElementById('spd-hint-box').classList.add('hidden');
+        document.getElementById('spd-feedback').classList.add('hidden');
+
+        const grid = document.getElementById('spd-options');
+        grid.innerHTML = '';
+        item.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn mono';
+          btn.style.fontWeight = '800';
+          btn.textContent = opt;
+          btn.onclick = () => this.answerSpeed(i);
+          grid.appendChild(btn);
+        });
+      }
+
+      answerSpeed(i) {
+        if (this.spdDone) return;
+        this.spdDone = true;
+        const item = NEC_SPEED_ITEMS[this.spdIdx % NEC_SPEED_ITEMS.length];
+        const ok = i === item.correct;
+        const fb = document.getElementById('spd-feedback');
+        fb.classList.remove('hidden');
+
+        if (ok) {
+          this.spdStreak++;
+          const pts = 100 + this.spdStreak * 20;
+          this.spdScore += pts;
+          fb.className = 'feedback-box feedback-ok space-y-sm';
+          document.getElementById('spd-fb-title').textContent = `✓ Exact Match! (+${pts} pts)`;
+          const p = this.activeProf();
+          if (this.spdScore > (p.necBestScore || 0)) {
+            p.necBestScore = this.spdScore;
+            p.updatedAt = Date.now();
+            this.saveStore(true);
+          }
+        } else {
+          this.spdStreak = 0;
+          fb.className = 'feedback-box feedback-err space-y-sm';
+          document.getElementById('spd-fb-title').textContent = `✗ Incorrect — Correct: ${item.options[item.correct]}`;
+        }
+        document.getElementById('spd-score').textContent = this.spdScore;
+        document.getElementById('spd-streak').textContent = `${this.spdStreak}🔥`;
+        document.getElementById('spd-fb-detail').textContent = item.detail;
+      }
+
+      nextSpeedQuestion() {
+        this.spdIdx++;
+        this.renderSpeedQuestion();
+      }
+
+      // ================= SVG VISUALS & SIMULATOR =================
+      toggleSim(key) {
+        if (key === 'sw1') {
+          this.sim.sw1 = this.sim.sw1 === 'UP' ? 'DOWN' : 'UP';
+          document.getElementById('sim-lbl-sw1').textContent = this.sim.sw1;
+        } else if (key === 'sw4') {
+          this.sim.sw4 = this.sim.sw4 === 'STRAIGHT' ? 'CROSS' : 'STRAIGHT';
+          document.getElementById('sim-lbl-sw4').textContent = this.sim.sw4;
+        } else {
+          this.sim.sw2 = this.sim.sw2 === 'UP' ? 'DOWN' : 'UP';
+          document.getElementById('sim-lbl-sw2').textContent = this.sim.sw2;
+        }
+        this.updateSimSvg();
+      }
+
+      updateSimSvg() {
+        const { sw1, sw4, sw2 } = this.sim;
+        const LIVE = '#ef4444', DEAD = '#64748b';
+        document.getElementById('svg-b1').setAttribute('y2', sw1 === 'UP' ? '65' : '110');
+        const t1Top = sw1 === 'UP', t1Bot = sw1 === 'DOWN';
+        document.getElementById('svg-t1a').setAttribute('stroke', t1Top ? LIVE : DEAD);
+        document.getElementById('svg-t1b').setAttribute('stroke', t1Bot ? LIVE : DEAD);
+
+        const b4a = document.getElementById('svg-b4a'), b4b = document.getElementById('svg-b4b');
+        let t2Top = false, t2Bot = false;
+        if (sw4 === 'STRAIGHT') {
+          b4a.setAttribute('y1','65'); b4a.setAttribute('y2','65');
+          b4b.setAttribute('y1','110'); b4b.setAttribute('y2','110');
+          t2Top = t1Top; t2Bot = t1Bot;
+        } else {
+          b4a.setAttribute('y1','65'); b4a.setAttribute('y2','110');
+          b4b.setAttribute('y1','110'); b4b.setAttribute('y2','65');
+          t2Top = t1Bot; t2Bot = t1Top;
+        }
+        b4a.setAttribute('stroke', t1Top ? LIVE : DEAD);
+        b4b.setAttribute('stroke', t1Bot ? LIVE : DEAD);
+        document.getElementById('svg-t2a').setAttribute('stroke', t2Top ? LIVE : DEAD);
+        document.getElementById('svg-t2b').setAttribute('stroke', t2Bot ? LIVE : DEAD);
+
+        const b2 = document.getElementById('svg-b2');
+        b2.setAttribute('y1', sw2 === 'UP' ? '65' : '110');
+        const on = (sw2 === 'UP' && t2Top) || (sw2 === 'DOWN' && t2Bot);
+        b2.setAttribute('stroke', on ? LIVE : DEAD);
+        document.getElementById('svg-leg').setAttribute('stroke', on ? LIVE : DEAD);
+        document.getElementById('svg-glow').setAttribute('opacity', on ? '0.3' : '0');
+        document.getElementById('svg-bulb').setAttribute('fill', on ? '#facc15' : '#334155');
+        document.getElementById('svg-lamp-txt').textContent = on ? 'ON' : 'OFF';
+        document.getElementById('svg-lamp-txt').setAttribute('fill', on ? '#0f172a' : '#cbd5e1');
+
+        const bar = document.getElementById('sim-status-bar');
+        bar.style.background = on ? 'var(--emerald-bg)' : 'var(--bg-sub)';
+        bar.style.color = on ? 'var(--emerald)' : 'var(--text-muted)';
+        bar.textContent = on
+          ? `✓ COMPLETE PATH (${sw1} → ${sw4} → ${sw2}): 120V energizes luminaire → LAMP ON.`
+          : `○ OPEN PATH (${sw1} → ${sw4} → ${sw2}): Hot circuit interrupted → LAMP OFF.`;
+      }
+
+      renderVisualCards() {
+        const box = document.getElementById('visual-cards-container');
+        box.innerHTML = VISUAL_CARDS.map(c => `
+          <div class="card space-y-sm" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="space-y-sm">
+              <div style="font-size:0.7rem; font-weight:800; color:var(--amber-dark);">${c.mod}</div>
+              <div style="font-weight:800; font-size:0.9rem;">${c.title}</div>
+              <div style="background:#090d16; border-radius:12px; padding:0.75rem; display:flex; justify-content:center;">${c.svg}</div>
+              <div style="font-size:0.78rem; font-weight:600;">${c.q}</div>
+            </div>
+            <div>
+              <button class="btn btn-ghost btn-sm w-full" onclick="this.nextElementSibling.classList.toggle('hidden')">Reveal Answer & Rule</button>
+              <div class="hidden" style="margin-top:0.5rem; padding:0.65rem; border-radius:9px; background:var(--bg-sub); font-size:0.74rem; color:var(--text-muted);">${c.a}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // ================= BOX FILL & LAB =================
+      calcBoxFill() {
+        const avail = (parseFloat(document.getElementById('bf-box').value) || 0) + (parseFloat(document.getElementById('bf-ring').value) || 0);
+        const c14 = Math.max(0, parseInt(document.getElementById('bf-14').value) || 0);
+        const c12 = Math.max(0, parseInt(document.getElementById('bf-12').value) || 0);
+        const c10 = Math.max(0, parseInt(document.getElementById('bf-10').value) || 0);
+        const c8 = Math.max(0, parseInt(document.getElementById('bf-8').value) || 0);
+        const c6 = Math.max(0, parseInt(document.getElementById('bf-6').value) || 0);
+        const yokes = Math.max(0, parseInt(document.getElementById('bf-yoke').value) || 0);
+        const egcCnt = Math.max(0, parseInt(document.getElementById('bf-egc').value) || 0);
+        const egcSz = parseFloat(document.getElementById('bf-egc-sz').value) || 2.0;
+        const clamp = document.getElementById('bf-clamp').checked;
+        const stud = document.getElementById('bf-stud').checked;
+
+        let maxW = 2.0;
+        if (c6 > 0) maxW = 5.0;
+        else if (c8 > 0) maxW = 3.0;
+        else if (c10 > 0) maxW = 2.5;
+        else if (c12 > 0) maxW = 2.25;
+
+        const wVol = c14*2.0 + c12*2.25 + c10*2.5 + c8*3.0 + c6*5.0;
+        const clVol = clamp ? maxW : 0;
+        const stVol = stud ? maxW : 0;
+        const ykVol = yokes * 2 * maxW;
+        const egVol = egcCnt >= 1 ? (egcSz + (egcCnt - 1) * 0.25 * egcSz) : 0;
+        const req = wVol + clVol + stVol + ykVol + egVol;
+
+        document.getElementById('bf-req').textContent = req.toFixed(2);
+        document.getElementById('bf-avail').textContent = avail.toFixed(2);
+        const ok = req <= avail;
+        const badge = document.getElementById('bf-badge');
+        badge.textContent = ok ? '✓ PASS' : `✗ OVERFILL (+${(req - avail).toFixed(2)})`;
+        badge.style.background = ok ? 'var(--emerald-bg)' : 'var(--red-bg)';
+        badge.style.color = ok ? 'var(--emerald)' : 'var(--red)';
+        const bar = document.getElementById('bf-bar');
+        bar.style.width = `${Math.min(100, Math.round((req / (avail || 1)) * 100))}%`;
+        bar.style.background = ok ? '#10b981' : '#ef4444';
+
+        document.getElementById('bf-details').innerHTML = `
+          Wires: ${wVol.toFixed(2)} | Clamps: ${clVol.toFixed(2)} | Stud: ${stVol.toFixed(2)}<br/>
+          Yokes: ${ykVol.toFixed(2)} | EGCs: ${egVol.toFixed(2)} cu.in.
+        `;
+      }
+
+      resetBoxFill() {
+        ['bf-14','bf-12','bf-10','bf-8','bf-6','bf-yoke','bf-egc'].forEach(id => document.getElementById(id).value = 0);
+        document.getElementById('bf-clamp').checked = false;
+        document.getElementById('bf-stud').checked = false;
+        this.calcBoxFill();
+      }
+
+      solveOhms() {
+        let E = parseFloat(document.getElementById('ohm-e').value);
+        let I = parseFloat(document.getElementById('ohm-i').value);
+        let R = parseFloat(document.getElementById('ohm-r').value);
+        let P = parseFloat(document.getElementById('ohm-p').value);
+        const hrs = parseFloat(document.getElementById('ohm-hrs').value) || 0;
+        const rate = parseFloat(document.getElementById('ohm-rate').value) || 0;
+        const out = document.getElementById('ohm-out');
+        out.classList.remove('hidden');
+
+        if (!isNaN(E) && !isNaN(I) && I !== 0) { R = E / I; P = E * I; }
+        else if (!isNaN(E) && !isNaN(R) && R !== 0) { I = E / R; P = (E * E) / R; }
+        else if (!isNaN(E) && !isNaN(P) && E !== 0) { I = P / E; R = (E * E) / P; }
+        else if (!isNaN(I) && !isNaN(R)) { E = I * R; P = I * I * R; }
+        else if (!isNaN(I) && !isNaN(P) && I !== 0) { E = P / I; R = P / (I * I); }
+        else if (!isNaN(R) && !isNaN(P) && R !== 0) { E = Math.sqrt(P * R); I = Math.sqrt(P / R); }
+        else { out.textContent = 'Enter at least two non-zero values.'; return; }
+
+        document.getElementById('ohm-e').value = E.toFixed(2);
+        document.getElementById('ohm-i').value = I.toFixed(2);
+        document.getElementById('ohm-r').value = R.toFixed(2);
+        document.getElementById('ohm-p').value = P.toFixed(2);
+        const cost = (P * hrs * rate) / 1000;
+        out.innerHTML = `E = ${E.toFixed(2)}V | I = ${I.toFixed(2)}A | R = ${R.toFixed(2)}Ω | P = ${P.toFixed(2)}W<br/>Operating Cost (${hrs}h @ $${rate}/kWh): <strong>$${cost.toFixed(2)}</strong>`;
+      }
+      clearOhms() {
+        ['ohm-e','ohm-i','ohm-r','ohm-p'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('ohm-out').classList.add('hidden');
+      }
+
+      solveOffset() {
+        const h = parseFloat(document.getElementById('bend-h').value);
+        const ang = parseFloat(document.getElementById('bend-ang').value);
+        const out = document.getElementById('bend-out');
+        out.classList.remove('hidden');
+        if (isNaN(h) || h <= 0) { out.textContent = 'Enter a positive obstruction height.'; return; }
+        const map = { 10:{m:6,s:1/16}, 22.5:{m:2.6,s:3/16}, 30:{m:2,s:0.25}, 45:{m:1.414,s:3/8}, 60:{m:1.15,s:0.5} };
+        const { m, s } = map[ang];
+        out.innerHTML = `Center-to-Center Marks: <strong>${(h * m).toFixed(2)}"</strong> | Total Shrinkage: <strong>${(h * s).toFixed(3)}"</strong>`;
+      }
+
+      solveTri() {
+        const a = parseFloat(document.getElementById('tri-a').value);
+        const b = parseFloat(document.getElementById('tri-b').value);
+        const out = document.getElementById('tri-out');
+        out.classList.remove('hidden');
+        if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) { out.textContent = 'Enter positive Side A and Side B.'; return; }
+        out.textContent = `Diagonal Hypotenuse C = ${Math.sqrt(a*a + b*b).toFixed(3)} ft`;
+      }
+
+      solveLight() {
+        const fc1 = parseFloat(document.getElementById('lt-fc1').value);
+        const d1 = parseFloat(document.getElementById('lt-d1').value);
+        const d2 = parseFloat(document.getElementById('lt-d2').value);
+        const out = document.getElementById('lt-out');
+        if (isNaN(fc1) || isNaN(d1) || isNaN(d2) || d1 <= 0 || d2 <= 0) { out.textContent = 'Enter valid positive numbers.'; return; }
+        const fc2 = fc1 * Math.pow(d1 / d2, 2);
+        out.innerHTML = `New Illuminance at ${d2} ft: <strong>${fc2.toFixed(2)} Footcandles</strong> (~${(fc2 * 10.764).toFixed(1)} Lux)`;
+      }
+
+      // ================= DASHBOARD, LEADERBOARD & CHEAT SHEET =================
+      renderDashModules(p) {
+        const grid = document.getElementById('dash-mod-grid');
+        grid.innerHTML = '';
+        MODULES.forEach(m => {
+          const st = (p.moduleStats || {})[String(m.id)] || { correct: 0, total: 0 };
+          const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+          const btn = document.createElement('button');
+          btn.className = 'preset-card';
+          btn.style.padding = '0.7rem';
+          btn.innerHTML = `
+            <div style="display:flex; justify-content:space-between; font-size:0.74rem; font-weight:700; margin-bottom:0.35rem;">
+              <span>${m.label}</span><span class="mono">${st.total === 0 ? '—' : pct + '%'}</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" style="width:${pct}%; background:${pct >= 70 ? '#10b981' : '#f59e0b'};"></div></div>
+          `;
+          btn.onclick = () => {
+            this.selectedMods = new Set([m.id]);
+            this.setQuestionCount(10);
+            this.setFeedbackMode('immediate');
+            this.renderModulePills();
+            this.updatePoolCount();
+            this.startQuiz();
+          };
+          grid.appendChild(btn);
+        });
+      }
+
+      renderDashHistory(p) {
+        const body = document.getElementById('dash-history-body');
+        if (!p.history || p.history.length === 0) {
+          body.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-dim);">No quizzes completed yet.</td></tr>`;
+          return;
+        }
+        body.innerHTML = p.history.map(h => `
+          <tr>
+            <td class="mono">${h.date}</td>
+            <td><strong>${h.scope}</strong></td>
+            <td>${h.mode}</td>
+            <td class="mono">${h.score}</td>
+            <td style="font-weight:800; color:${h.pct >= 70 ? 'var(--emerald)' : 'var(--red)'};">${h.pct >= 70 ? 'PASS' : 'REVIEW'}</td>
+          </tr>
+        `).join('');
+      }
+
+      practiceMissedQueue() {
+        const ids = new Set(this.activeProf().missedIds || []);
+        const pool = QUESTIONS.filter(q => ids.has(q.id));
+        if (pool.length === 0) { this.toast('Your missed queue is empty!'); return; }
+        this.setFeedbackMode('immediate');
+        this.startQuiz(pool, 'Missed Queue Drill');
+      }
+
+      renderLeaderboard() {
+        const tbody = document.getElementById('lb-tbody');
+        const rows = Object.values(this.store.profiles).map(p => {
+          const avg = p.totalAnswered > 0 ? Math.round((p.totalCorrect / p.totalAnswered) * 100) : 0;
+          let top = '—', best = -1;
+          Object.entries(p.moduleStats || {}).forEach(([mid, st]) => {
+            if (st && st.total > 0) {
+              const mp = Math.round((st.correct / st.total) * 100);
+              if (mp > best) { best = mp; top = `Mod ${mid} (${mp}%)`; }
+            }
+          });
+          return { ...p, avg, top };
+        }).sort((a, b) => (b.avg - a.avg) || (b.necBestScore - a.necBestScore) || (b.totalAnswered - a.totalAnswered));
+
+        tbody.innerHTML = rows.map((r, i) => {
+          const isMe = r.id === this.store.activeId;
+          const queued = this.syncQueue.includes(r.id);
+          return `<tr class="${isMe ? 'me-row' : ''}">
+            <td class="mono" style="font-weight:900;">#${i + 1}</td>
+            <td><strong>${r.name}</strong> ${isMe ? '<span style="font-size:0.65rem; background:var(--amber); color:#0f172a; padding:1px 5px; border-radius:4px; font-weight:900;">YOU</span>' : ''}</td>
+            <td class="mono" style="font-size:0.7rem;">${queued ? '⏳ Queued' : '☁️ Synced'}</td>
+            <td class="mono">${r.quizzesTaken}</td>
+            <td class="mono">${r.totalAnswered}</td>
+            <td class="mono" style="font-weight:800; color:${r.avg >= 70 ? 'var(--emerald)' : 'var(--amber-dark)'};">${r.avg}%</td>
+            <td class="mono" style="color:var(--sky); font-weight:700;">${r.necBestScore || 0} pts</td>
+            <td>${r.top}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      exportJSON() {
+        const p = this.activeProf();
+        const blob = new Blob([JSON.stringify(p, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `IEC_Sem1_${p.name.replace(/\s+/g, '_')}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      importJSON(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const p = JSON.parse(ev.target.result);
+            if (p && p.name && typeof p.totalAnswered === 'number') {
+              const id = p.id || ('usr_' + Date.now());
+              this.store.profiles[id] = { ...this.makeProfile(id, p.name, p.pin || ''), ...p, id, updatedAt: Date.now() };
+              this.store.activeId = id;
+              this.saveStore(true);
+              this.toast(`Imported profile "${p.name}"!`);
+            }
+          } catch (_) { this.toast('Invalid JSON backup file.'); }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      }
+
+      openCheatSheet() { document.getElementById('modal-cheat-sheet').classList.remove('hidden'); }
+      closeCheatSheet() { document.getElementById('modal-cheat-sheet').classList.add('hidden'); }
+    }
+
+    window.app = new IECApp();
+  </script>
+</body>
+</html>
